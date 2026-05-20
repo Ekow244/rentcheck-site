@@ -1,23 +1,35 @@
 // Single source of truth for environment-dependent values.
-// Update these before launch. Anything marked REPLACE_ME is non-functional until set.
+// Anything marked REPLACE_ME is non-functional until set.
+//
+// Email recipients are sourced from build-time env vars so they can be driven
+// by a GitHub repo variable without editing code. See README for setup.
+//   - PUBLIC_OPERATOR_EMAIL — primary inbox; also used in mailto links and footer.
+//   - PUBLIC_PARTNER_EMAIL  — second recipient. Injected as Formspree `_cc` on every intake.
+//
+// The `as const` was removed because env-var reads produce dynamic strings.
+
+const env = import.meta.env;
 
 export const CONFIG = {
   brandName: "RentCheck",
-  contactEmail: "hello@rentcheck.ca",
-  supportEmail: "support@rentcheck.ca",
   jurisdiction: "Saskatchewan, Canada",
   domain: "rentcheck.ca",
 
-  // Formspree project endpoint — one endpoint handles both flows; the `_form` field distinguishes.
-  // Create at https://formspree.io and paste the project URL here.
-  formspreeEndpoint: "https://formspree.io/f/REPLACE_ME",
+  // Public-facing email shown in the footer, contact links, and email correspondence.
+  // Also the address Formspree should be configured to deliver to (set in Formspree dashboard).
+  contactEmail: env.PUBLIC_OPERATOR_EMAIL ?? "hello@rentcheck.ca",
 
-  // Dropbox File Request URL (or Google Drive intake folder) used for screenshot / consent uploads.
-  // We do NOT accept uploads on the static site — link out instead.
-  fileUploadUrl: "https://www.dropbox.com/request/REPLACE_ME",
+  // Partner email — receives every intake as a CC via Formspree's `_cc` field.
+  // Leave blank to disable the CC.
+  partnerEmail: env.PUBLIC_PARTNER_EMAIL ?? "",
+
+  // Formspree project endpoint. Create at https://formspree.io and paste the form URL here.
+  // File uploads require a paid Formspree plan (Gold or higher) — free plans drop file attachments.
+  formspreeEndpoint: env.PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/REPLACE_ME",
 
   // Stripe Payment Links — one per tier per side. Create at
-  // https://dashboard.stripe.com/payment-links with success_url set to https://rentcheck.ca/thank-you
+  // https://dashboard.stripe.com/payment-links with the success URL pointing to
+  // https://rentcheck.ca/thank-you?tier={TIER}&side={SIDE}
   stripePaymentLinks: {
     tenant: {
       quick: "https://buy.stripe.com/REPLACE_ME_TENANT_QUICK",
@@ -29,6 +41,14 @@ export const CONFIG = {
       full: "https://buy.stripe.com/REPLACE_ME_LANDLORD_FULL",
       premium: "https://buy.stripe.com/REPLACE_ME_LANDLORD_PREMIUM",
     },
+  },
+
+  // Client-side file upload limits enforced before submission.
+  // Adjust to match your Formspree plan's per-submission limit.
+  fileUpload: {
+    maxFiles: 10,
+    maxTotalMb: 25,
+    acceptedTypes: ".png,.jpg,.jpeg,.heic,.webp,.pdf,.docx,.txt",
   },
 
   // SLA hours per tier — used in UI and on the thank-you page deadline calculation.
@@ -50,7 +70,7 @@ export const CONFIG = {
       premium: { name: "Premium Screen", price: 279, slaHours: 72, popular: false },
     },
   },
-} as const;
+};
 
-export type TenantTier = keyof typeof CONFIG.stripePaymentLinks.tenant;
-export type LandlordTier = keyof typeof CONFIG.stripePaymentLinks.landlord;
+export type TenantTier = "quick" | "full" | "deep";
+export type LandlordTier = "standard" | "full" | "premium";

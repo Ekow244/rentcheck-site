@@ -30,16 +30,19 @@ const steps = ["The rental", "The landlord", "About you", "Confirm & pay"];
     <form
       id="tenant-intake"
       class="mt-6 space-y-6"
+      enctype="multipart/form-data"
       data-formspree={CONFIG.formspreeEndpoint}
       data-stripe-quick={CONFIG.stripePaymentLinks.tenant.quick}
       data-stripe-full={CONFIG.stripePaymentLinks.tenant.full}
       data-stripe-deep={CONFIG.stripePaymentLinks.tenant.deep}
-      data-file-upload-url={CONFIG.fileUploadUrl}
       data-storage-key="rentcheck-intake-tenant"
+      data-max-files={CONFIG.fileUpload.maxFiles}
+      data-max-total-mb={CONFIG.fileUpload.maxTotalMb}
       novalidate
     >
       <input type="hidden" name="_form" value="tenant-intake" />
       <input type="hidden" name="_subject" value="RentCheck — new tenant intake" />
+      {CONFIG.partnerEmail && <input type="hidden" name="_cc" value={CONFIG.partnerEmail} />}
       <input type="hidden" name="tier" id="tier-field" value="full" />
 
       <!-- STEP 1: The rental -->
@@ -157,26 +160,37 @@ const steps = ["The rental", "The landlord", "About you", "Confirm & pay"];
             <textarea name="concerns" rows="4" placeholder="Price seems low, landlord wants e-transfer before viewing, photos look stocky…" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500"></textarea>
           </label>
 
-          <div class="rounded-xl bg-brand-50 border border-brand-200 p-4">
-            <div class="flex items-start gap-3">
-              <svg width="22" height="22" viewBox="0 0 22 22" class="text-brand-700 mt-0.5 flex-shrink-0" aria-hidden="true">
-                <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/>
-                <path d="M11 7v5m0 3.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <div>
+            <span class="text-sm font-medium text-ink-800 block">Screenshots, listing PDFs, or documents <span class="text-ink-400 font-normal">(optional)</span></span>
+            <p class="text-xs text-ink-500 mt-1">
+              Up to {CONFIG.fileUpload.maxFiles} files, {CONFIG.fileUpload.maxTotalMb} MB total. Images, PDFs, or Word docs.
+            </p>
+            <label
+              for="files"
+              class="mt-2 flex flex-col items-center justify-center gap-2 px-4 py-8 border-2 border-dashed border-ink-300 rounded-xl bg-ink-50 text-ink-600 hover:border-brand-400 hover:bg-brand-50 hover:text-brand-700 transition-colors cursor-pointer"
+              data-drop-zone
+            >
+              <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 4v18m0-18-6 6m6-6 6 6M6 24h20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <div class="text-sm text-ink-700">
-                <p class="font-semibold text-ink-900">Have screenshots or PDFs?</p>
-                <p class="mt-1">Upload to our secure drop folder — link below. Include your name in the filename so we can match it to this intake.</p>
-                <a id="upload-link" target="_blank" rel="noopener" class="mt-2 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800">
-                  Open upload folder →
-                </a>
-              </div>
-            </div>
-          </div>
+              <span class="text-sm font-medium">
+                <span class="underline">Choose files</span> or drag and drop
+              </span>
+              <span class="text-xs text-ink-500">PNG · JPG · HEIC · PDF · DOCX</span>
+              <input
+                id="files"
+                type="file"
+                name="attachments"
+                multiple
+                accept={CONFIG.fileUpload.acceptedTypes}
+                class="sr-only"
+              />
+            </label>
 
-          <label class="block">
-            <span class="text-sm font-medium text-ink-800">If you've uploaded files, paste the file names (optional)</span>
-            <input type="text" name="uploaded_files" placeholder="screenshot-1.png, lease-draft.pdf" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
-          </label>
+            <ul class="mt-3 space-y-1.5 text-sm" data-file-list aria-live="polite"></ul>
+            <p data-file-error class="hidden mt-2 text-sm text-red-700" role="alert"></p>
+            <p class="mt-2 text-xs text-ink-500" data-file-summary></p>
+          </div>
         </div>
 
         <div class="mt-6 flex justify-between">
@@ -258,9 +272,8 @@ const steps = ["The rental", "The landlord", "About you", "Confirm & pay"];
       full: form.dataset.stripeFull ?? "",
       deep: form.dataset.stripeDeep ?? "",
     };
-    const uploadUrl = form.dataset.fileUploadUrl ?? "";
-    const uploadLink = document.getElementById("upload-link") as HTMLAnchorElement | null;
-    if (uploadLink && uploadUrl) uploadLink.href = uploadUrl;
+    const maxFiles = Number(form.dataset.maxFiles ?? "10");
+    const maxTotalBytes = Number(form.dataset.maxTotalMb ?? "25") * 1024 * 1024;
 
     const stepFieldsets = Array.from(form.querySelectorAll<HTMLFieldSetElement>("[data-step]"));
     const indicators = Array.from(document.querySelectorAll<HTMLElement>("[data-step-indicator]"));
@@ -278,12 +291,12 @@ const steps = ["The rental", "The landlord", "About you", "Confirm & pay"];
 
     let currentStep = 1;
 
-    // Restore from sessionStorage
+    // Restore from sessionStorage — skip file inputs (browsers forbid setting their .value)
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "{}");
       for (const [k, v] of Object.entries(saved)) {
         const fields = form.querySelectorAll<HTMLInputElement>(`[name="${CSS.escape(k)}"]`);
-        if (!fields.length) continue;
+        if (!fields.length || fields[0].type === "file") continue;
         if (fields[0].type === "checkbox") {
           const values = Array.isArray(v) ? v : [v];
           fields.forEach((f) => { if (values.includes(f.value)) f.checked = true; });
@@ -297,18 +310,147 @@ const steps = ["The rental", "The landlord", "About you", "Confirm & pay"];
 
     const saveState = () => {
       const data: Record<string, unknown> = {};
-      new FormData(form).forEach((value, key) => {
-        if (key in data) {
-          const existing = data[key];
-          data[key] = Array.isArray(existing) ? [...existing, value] : [existing, value];
+      // Iterate the form fields directly so we can skip file inputs (File objects
+      // serialize to {} and can't be restored anyway).
+      Array.from(form.elements).forEach((el) => {
+        const field = el as HTMLInputElement;
+        if (!field.name || field.type === "file") return;
+        if (field.type === "checkbox") {
+          if (!field.checked) return;
+          const existing = data[field.name];
+          data[field.name] = Array.isArray(existing) ? [...existing, field.value] : existing != null ? [existing, field.value] : field.value;
+        } else if (field.type === "radio") {
+          if (field.checked) data[field.name] = field.value;
         } else {
-          data[key] = value;
+          data[field.name] = field.value;
         }
       });
       sessionStorage.setItem(storageKey, JSON.stringify(data));
     };
     form.addEventListener("input", saveState);
     form.addEventListener("change", saveState);
+
+    // ── File upload handling ──────────────────────────────────────────────
+    const fileInput = form.querySelector<HTMLInputElement>('input[type="file"][name="attachments"]');
+    const fileList = form.querySelector<HTMLElement>("[data-file-list]");
+    const fileError = form.querySelector<HTMLElement>("[data-file-error]");
+    const fileSummary = form.querySelector<HTMLElement>("[data-file-summary]");
+    const dropZone = form.querySelector<HTMLElement>("[data-drop-zone]");
+    let selectedFiles: File[] = [];
+
+    const formatBytes = (b: number) => {
+      if (b < 1024) return `${b} B`;
+      if (b < 1024 * 1024) return `${(b / 1024).toFixed(0)} KB`;
+      return `${(b / (1024 * 1024)).toFixed(1)} MB`;
+    };
+
+    const syncInput = () => {
+      if (!fileInput) return;
+      const dt = new DataTransfer();
+      selectedFiles.forEach((f) => dt.items.add(f));
+      fileInput.files = dt.files;
+    };
+
+    const showFileError = (msg: string | null) => {
+      if (!fileError) return;
+      if (msg) {
+        fileError.textContent = msg;
+        fileError.classList.remove("hidden");
+      } else {
+        fileError.classList.add("hidden");
+      }
+    };
+
+    const refreshFiles = () => {
+      if (!fileList || !fileSummary) return;
+      fileList.innerHTML = "";
+      let total = 0;
+      selectedFiles.forEach((file, i) => {
+        total += file.size;
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-3 px-3 py-2 bg-white border border-ink-200 rounded-lg";
+        const name = document.createElement("span");
+        name.className = "flex items-center gap-2 min-w-0 flex-1";
+        name.innerHTML =
+          `<svg width="16" height="16" viewBox="0 0 16 16" class="text-ink-500 flex-shrink-0" aria-hidden="true">
+            <path d="M5 1h4l4 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1Z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          </svg>`;
+        const nameText = document.createElement("span");
+        nameText.className = "truncate text-ink-800";
+        nameText.textContent = file.name;
+        const sizeText = document.createElement("span");
+        sizeText.className = "text-xs text-ink-500 flex-shrink-0";
+        sizeText.textContent = formatBytes(file.size);
+        name.appendChild(nameText);
+        name.appendChild(sizeText);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "text-ink-400 hover:text-red-600 p-1 flex-shrink-0";
+        removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+        removeBtn.dataset.remove = String(i);
+        removeBtn.innerHTML =
+          `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="m3 3 8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`;
+
+        li.appendChild(name);
+        li.appendChild(removeBtn);
+        fileList.appendChild(li);
+      });
+      fileSummary.textContent = selectedFiles.length
+        ? `${selectedFiles.length} of ${maxFiles} files · ${formatBytes(total)} of ${maxTotalBytes / 1024 / 1024} MB`
+        : "";
+      syncInput();
+    };
+
+    const addFiles = (incoming: FileList | File[]) => {
+      showFileError(null);
+      const incomingArr = Array.from(incoming);
+      if (!incomingArr.length) return;
+      const candidates = [...selectedFiles, ...incomingArr];
+      if (candidates.length > maxFiles) {
+        showFileError(`Maximum ${maxFiles} files. Remove some before adding more.`);
+        return;
+      }
+      const total = candidates.reduce((sum, f) => sum + f.size, 0);
+      if (total > maxTotalBytes) {
+        showFileError(`Total size exceeds ${maxTotalBytes / 1024 / 1024} MB. Remove files or compress them.`);
+        return;
+      }
+      selectedFiles = candidates;
+      refreshFiles();
+    };
+
+    fileInput?.addEventListener("change", () => {
+      if (fileInput.files) addFiles(fileInput.files);
+    });
+
+    fileList?.addEventListener("click", (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-remove]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.remove);
+      selectedFiles.splice(idx, 1);
+      refreshFiles();
+    });
+
+    if (dropZone) {
+      ["dragover", "dragenter"].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add("border-brand-500", "bg-brand-50", "text-brand-700");
+        });
+      });
+      ["dragleave", "dragend", "drop"].forEach((evt) => {
+        dropZone.addEventListener(evt, () => {
+          dropZone.classList.remove("border-brand-500", "bg-brand-50", "text-brand-700");
+        });
+      });
+      dropZone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
+      });
+    }
 
     const showStep = (n: number) => {
       currentStep = n;
