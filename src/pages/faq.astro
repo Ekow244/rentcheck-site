@@ -1,9 +1,142 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { CONFIG } from "../config";
+
+const categories = [
+  {
+    title: "How it works",
+    questions: [
+      {
+        q: "How long does a report take?",
+        a: "Between 24 and 72 hours depending on the tier. Quick Check is 24 hours, Full / Standard tiers are 48 hours, and Deep / Premium tiers are 72 hours. Turnaround starts from when both payment and (for landlord intakes) the signed consent form are received.",
+      },
+      {
+        q: "What does the report look like?",
+        a: "A 3–8 page PDF with a risk band at the top, findings with sources, what we couldn't verify, and a recommendation. There's a sample report linked from the homepage so you can preview the format.",
+      },
+      {
+        q: "Can I share the report?",
+        a: "Yes — the report is yours. Forward it to a parent, lawyer, co-signer, business partner, or anyone helping you make the decision. We deliberately make it self-contained and source-cited so it stands on its own.",
+      },
+      {
+        q: "What if I have follow-up questions after the report?",
+        a: "Email us. We reply to clarifying questions for free for two weeks after delivery. Premium / Deep tiers include a 15-minute follow-up call.",
+      },
+    ],
+  },
+  {
+    title: "Legal & ethical",
+    questions: [
+      {
+        q: "Is this legal?",
+        a: "Yes. We use only publicly accessible information and information you provide. We are not a private investigator and do not have access to restricted databases. Landlord-side checks require written consent from the applicant — non-negotiable.",
+      },
+      {
+        q: "What about privacy laws like PIPEDA?",
+        a: "We comply with PIPEDA and applicable provincial privacy laws. Intake data is retained for 90 days after report delivery and then deleted. We don't sell, rent, or share data with third parties beyond the processors needed to run the service (Stripe, our email provider).",
+      },
+      {
+        q: "Do you really need consent for landlord-side checks?",
+        a: "Yes. We will not begin work on a landlord intake until a signed consent form has been received. Beyond being the right thing to do, it makes the report defensible if the applicant ever disputes it. We provide the template — see the bottom of /verify-tenant.",
+      },
+      {
+        q: "What jurisdictions do you operate in?",
+        a: `We're based in ${CONFIG.jurisdiction} and primarily serve Canadian rentals. Cross-border (e.g. US-based landlords renting in Canada or vice-versa) is supported on the Deep / Premium tiers. International scope outside North America is currently out of scope — email us if you're unsure.`,
+      },
+    ],
+  },
+  {
+    title: "Limitations",
+    questions: [
+      {
+        q: "Do you run credit checks?",
+        a: "No. Credit reporting is a regulated activity and we are not a credit bureau. If you need a credit score, use one — we focus on the parts of the picture credit doesn't show: identity, history, reputation, eviction records.",
+      },
+      {
+        q: "What can't you find?",
+        a: "Sealed court records, paid databases, anything behind a private login (Facebook private accounts, dating apps, etc.), and information about people with minimal online footprint. Where we hit a wall, we say so explicitly in the report's Limitations section.",
+      },
+      {
+        q: "Why can't you guarantee a result?",
+        a: "Verification reduces risk; it can't eliminate it. Someone with a clean public record can still default on rent. A clean report should give you reasonable confidence, not certainty. Our job is to surface what you couldn't easily find yourself.",
+      },
+      {
+        q: "Will the report identify race, religion, or family status?",
+        a: "No. We do not collect or include information about protected grounds under provincial human-rights codes. If such information surfaces incidentally during research, it is not included in the report.",
+      },
+    ],
+  },
+  {
+    title: "Payment & refunds",
+    questions: [
+      {
+        q: "When am I charged?",
+        a: "After you submit the intake form, you're redirected to Stripe to complete payment. Your card is charged at that point. We don't begin work until the charge clears (typically immediate).",
+      },
+      {
+        q: "What's your refund policy?",
+        a: `Full refund if (1) we can't perform the service for a legitimate reason, or (2) we miss the SLA by more than 2× (e.g. 48-hour Full Check still not delivered after 96 hours). We don't refund for "I didn't like the findings." See <a href="/legal/refunds" class="underline">refund policy</a>.`,
+      },
+      {
+        q: "Is there a subscription?",
+        a: "No. Every purchase is a one-off. No auto-renewal, no annual plan, no surprise charges.",
+      },
+      {
+        q: "Do you take corporate purchase orders?",
+        a: "Not currently. We're built for one-off purchases by individuals and small landlords. For high-volume tenant screening, an enterprise service is a better fit.",
+      },
+    ],
+  },
+  {
+    title: "About us",
+    questions: [
+      {
+        q: "Who runs RentCheck?",
+        a: `${CONFIG.brandName} is operated as a small artisan service from ${CONFIG.jurisdiction}. Every report is hand-prepared by a real person — no offshored call centres, no fully-automated pipelines.`,
+      },
+      {
+        q: "Can I talk to someone on the phone?",
+        a: "On the Deep / Premium tiers, yes — a 15-minute follow-up call is included. For other tiers, we keep it to email so we can keep prices honest. We typically reply within a few hours during business days.",
+      },
+      {
+        q: "Why don't you have a chatbot?",
+        a: "Because if you have a question we'd want a human to answer it.",
+      },
+    ],
+  },
+];
 ---
-<Layout title="FAQ — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl">
-    <h1 class="font-serif text-4xl md:text-5xl font-semibold">Frequently asked</h1>
-    <p class="mt-4 text-ink-700">Full FAQ coming in the next build phase.</p>
+<Layout
+  title="Frequently asked questions — RentCheck"
+  description="How it works, legal considerations, limitations, payment, and about us. Honest answers."
+>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-10 md:pt-20 max-w-3xl">
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold tracking-tight">Frequently asked questions</h1>
+      <p class="mt-4 text-lg text-ink-700">If your question isn't here, email us at <a href={`mailto:${CONFIG.contactEmail}`} class="underline">{CONFIG.contactEmail}</a> — a person will reply.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-narrow py-12 max-w-3xl space-y-12">
+      {categories.map((cat) => (
+        <div>
+          <h2 class="font-serif text-2xl font-semibold border-b border-ink-200 pb-2">{cat.title}</h2>
+          <div class="mt-4 space-y-3">
+            {cat.questions.map((item) => (
+              <details class="card group">
+                <summary class="cursor-pointer flex items-center justify-between gap-4 list-none">
+                  <span class="font-semibold text-ink-900">{item.q}</span>
+                  <svg width="18" height="18" viewBox="0 0 18 18" class="text-ink-400 transition-transform group-open:rotate-180 flex-shrink-0" aria-hidden="true">
+                    <path d="m5 7 4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </summary>
+                <p class="mt-3 text-ink-700 leading-relaxed" set:html={item.a}></p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   </section>
 </Layout>

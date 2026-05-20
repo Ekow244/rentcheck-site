@@ -1,11 +1,205 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import PricingCard from "../components/PricingCard.astro";
+import { CONFIG } from "../config";
+
+const checks = [
+  {
+    icon: "id" as const,
+    title: "Identity verification",
+    body: "We cross-check the applicant's name, date of birth, and address details against the documents they've provided and against open public records.",
+  },
+  {
+    icon: "shield" as const,
+    title: "Eviction history",
+    body: "Where civil court records are accessible by province, we search for prior evictions, judgments, or landlord-tenant disputes filed against the applicant.",
+  },
+  {
+    icon: "briefcase" as const,
+    title: "Employment verification",
+    body: "LinkedIn presence, business-registry lookups, and (with applicant permission) a confirmation call to the stated employer. We validate the claim, not the salary.",
+  },
+  {
+    icon: "home" as const,
+    title: "Address history consistency",
+    body: "We check that the addresses on the application line up with what's publicly findable — including how long they actually lived at each one.",
+  },
+  {
+    icon: "star" as const,
+    title: "Social reputation signals",
+    body: "Open social presence, behaviour flags, and search results that a prudent landlord would consider — without overreaching into private surveillance.",
+  },
+  {
+    icon: "users" as const,
+    title: "Reference verification",
+    body: "We contact the references provided and validate that they are who they say they are — distinguishing real prior landlords from friends posing as them.",
+  },
+];
+
+const l = CONFIG.pricing.landlord;
+const tiers = [
+  {
+    key: "standard",
+    bestFor: "One quick screen for a single applicant.",
+    features: [
+      "Identity verification",
+      "Eviction history check (where accessible)",
+      "Address history consistency",
+      "Risk band + summary",
+    ],
+  },
+  {
+    key: "full",
+    bestFor: "The right level for most decisions.",
+    features: [
+      "Everything in Standard",
+      "Employment claim verification",
+      "Social reputation signals",
+      "Reference contact & validation",
+      "Full PDF report with sources",
+    ],
+  },
+  {
+    key: "premium",
+    bestFor: "Higher-value units or multiple applicants.",
+    features: [
+      "Everything in Full Screen",
+      "Deep behavioural OSINT",
+      "Written tenancy recommendation",
+      "15-minute optional follow-up call",
+    ],
+  },
+] as const;
 ---
-<Layout title="Verify a prospective tenant — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl">
-    <span class="pill" style="background: var(--color-sage-100); color: var(--color-sage-700);">For landlords</span>
-    <h1 class="mt-4 font-serif text-4xl md:text-5xl font-semibold">Coming up next</h1>
-    <p class="mt-4 text-ink-700">The landlord-facing screening flow is the second slice — same structure as the tenant side, inverted. We're pausing here for review before duplicating.</p>
-    <a href="/" class="btn btn-outline mt-6">Back to home</a>
+<Layout
+  title="Verify a prospective tenant — RentCheck"
+  description="Defensible tenant screening for small landlords. No annual subscription. Reports in 48–72 hours."
+>
+  <!-- HERO -->
+  <section class="bg-gradient-to-b from-sage-50 to-white">
+    <div class="container-narrow pt-14 pb-16 md:pt-20 md:pb-20">
+      <span class="pill" style="background: var(--color-sage-100); color: var(--color-sage-700);">For landlords</span>
+      <h1 class="mt-4 font-serif text-4xl md:text-5xl font-semibold tracking-tight leading-tight max-w-3xl">
+        Know who's renting your property.
+      </h1>
+      <p class="mt-5 text-lg text-ink-700 max-w-2xl leading-relaxed">
+        Defensible tenant screening without paying $300+ a year for an enterprise subscription you'll use twice. Identity, eviction history, employment, references — done properly, with documented consent.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#pricing" class="btn btn-secondary">See pricing</a>
+        <a href="#consent" class="btn btn-outline">Consent &amp; how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSENT CALLOUT -->
+  <section id="consent" class="bg-sage-50/70 border-y border-sage-200">
+    <div class="container-narrow py-14">
+      <div class="card border-sage-200 bg-white max-w-3xl">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+              <path d="M11 2 3 5v6c0 4 3 7.5 8 9 5-1.5 8-5 8-9V5l-8-3Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+              <path d="m7.5 11 2.5 2.5L15 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-serif text-2xl font-semibold text-ink-900">Written consent is required.</h2>
+            <p class="mt-2 text-ink-700">
+              Landlord-side screening only works if it's done properly. Before submitting, your applicant must sign a one-page consent form authorizing the check. We provide the template — download it below, get it signed, and upload the signed copy with your intake.
+            </p>
+            <p class="mt-2 text-sm text-ink-600">
+              This isn't a procedural hoop — it's what makes the report defensible if the applicant ever disputes it. Reputable landlords already do this. We just make it easy.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href="/consent-form.pdf" download class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M8 2v9m0 0-3-3m3 3 3-3M3 13h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Download consent form (PDF)
+              </a>
+              <a href="/intake/landlord?tier=full" class="btn btn-outline">Skip ahead to intake →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE CHECK -->
+  <section id="what-we-check">
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">What we check</h2>
+        <p class="mt-3 text-ink-700">Six layers of verification. Higher tiers run more of these and go deeper on each.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {checks.map((c) => <FeatureCard {...c} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="bg-ink-50 border-y border-ink-200">
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">Landlord pricing</h2>
+        <p class="mt-3 text-ink-700">Three tiers, all in Canadian dollars. Pay only after submitting the intake.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-5 lg:gap-6">
+        {tiers.map((tier) => (
+          <PricingCard
+            name={l[tier.key].name}
+            price={l[tier.key].price}
+            slaHours={l[tier.key].slaHours}
+            popular={l[tier.key].popular}
+            features={tier.features}
+            bestFor={tier.bestFor}
+            ctaHref={`/intake/landlord?tier=${tier.key}`}
+            ctaLabel={`Start a ${l[tier.key].name}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DON'T DO -->
+  <section>
+    <div class="container-narrow py-20">
+      <div class="grid md:grid-cols-[1fr_2fr] gap-10">
+        <div>
+          <h2 class="font-serif text-3xl md:text-4xl font-semibold">What we don't do</h2>
+          <p class="mt-3 text-ink-700">Honest about the limits. Always.</p>
+        </div>
+        <ul class="space-y-4 text-ink-700">
+          <li class="card">
+            <strong class="text-ink-900">No credit pulls.</strong>
+            <p class="mt-1 text-sm text-ink-600">Credit reporting is regulated and we're not a credit bureau. If you need a credit score, use one — we focus on the parts of the picture credit doesn't show.</p>
+          </li>
+          <li class="card">
+            <strong class="text-ink-900">No screening without consent.</strong>
+            <p class="mt-1 text-sm text-ink-600">We will not begin work on a landlord intake until a signed consent form has been received. No exceptions.</p>
+          </li>
+          <li class="card">
+            <strong class="text-ink-900">No discriminatory criteria.</strong>
+            <p class="mt-1 text-sm text-ink-600">We do not collect or report on race, religion, family status, sexual orientation, or any other protected ground under provincial human-rights codes. The report contains facts relevant to tenancy risk, full stop.</p>
+          </li>
+          <li class="card">
+            <strong class="text-ink-900">No guarantees of outcome.</strong>
+            <p class="mt-1 text-sm text-ink-600">A clean report reduces risk but can't eliminate it. We tell you what we found and what we couldn't verify — you make the decision.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-sage-800 text-white">
+    <div class="container-narrow py-16 text-center">
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold">Defensible screening, on demand.</h2>
+      <p class="mt-3 text-sage-100 max-w-xl mx-auto">For the one or two applicants a year where you actually want a real check. Reports back in {CONFIG.sla.landlord.full} hours on the Full Screen.</p>
+      <a href="/intake/landlord?tier=full" class="btn btn-primary bg-white text-sage-800 hover:bg-sage-50 mt-6">Start a Full Screen — $149 CAD</a>
+    </div>
   </section>
 </Layout>

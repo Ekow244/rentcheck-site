@@ -1,9 +1,51 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import LegalLayout from "../../components/LegalLayout.astro";
+import { CONFIG } from "../../config";
 ---
-<Layout title="Acceptable Use Policy — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl prose">
-    <h1 class="font-serif text-4xl font-semibold">Acceptable Use Policy</h1>
-    <p class="mt-4 text-ink-700">Full draft coming in the next build phase.</p>
-  </section>
-</Layout>
+<LegalLayout
+  title="Acceptable Use Policy"
+  lastUpdated="2026-05-19"
+  description="The boundaries we will not cross, no matter what is offered. Use this service in good faith or do not use it."
+>
+  <p>This Acceptable Use Policy is a core condition of using {CONFIG.brandName}. It sets out the purposes for which the service may not be used, and our rights when these limits are crossed.</p>
+
+  <h2>1. Permitted purposes</h2>
+  <p>The service may be used to inform a good-faith rental decision — either as a prospective tenant evaluating a landlord or listing, or as a landlord evaluating a prospective tenant who has provided written consent. That is the entire intended scope.</p>
+
+  <h2>2. Prohibited uses</h2>
+  <p>You may not use the service:</p>
+  <ul>
+    <li>To stalk, harass, intimidate, surveil, or build a dossier on any individual outside of a genuine tenancy context, including ex-partners, estranged family members, journalists' sources, public figures, or any other third party.</li>
+    <li>To investigate a minor (under 18), except where the subject is a co-applicant of an adult tenant and the inquiry is limited to that role.</li>
+    <li>To submit a landlord-side intake without the prospective tenant's freely given, written, dated consent. Forged, coerced, or post-dated consent forms are a hard breach.</li>
+    <li>To make rental decisions on the basis of protected grounds (race, religion, family status, sexual orientation, disability, source of income, place of origin, or any other ground protected under your provincial human-rights code). Our reports do not include such information; if any surfaces incidentally during research, you agree not to use it.</li>
+    <li>For competitive intelligence about another property-services business, including but not limited to attempting to reverse-engineer our methodology by submitting fake intakes.</li>
+    <li>For any purpose that is unlawful under the laws of Canada or your jurisdiction.</li>
+  </ul>
+
+  <h2>3. Special note: domestic-abuse and stalking patterns</h2>
+  <p>A common pattern of misuse is a former intimate partner attempting to locate or surveil their ex by framing the request as a "rental inquiry." We are alert to this pattern. Indicators include:</p>
+  <ul>
+    <li>An intake that focuses heavily on a person's current whereabouts rather than the rental transaction itself.</li>
+    <li>Discrepancies between the stated rental scenario and the information requested.</li>
+    <li>Requests that surface during the intake clarification process and shift away from a legitimate rental decision.</li>
+  </ul>
+  <p>Where we identify or reasonably suspect this pattern, we will refuse service, refund the purchase, and, where appropriate, retain anonymised records of the attempt. We may also disclose information to law enforcement where we believe a person is at imminent risk of harm.</p>
+
+  <h2>4. Our rights</h2>
+  <p>We reserve the right, in our sole discretion, to:</p>
+  <ul>
+    <li>Refuse service before work begins, with a full refund.</li>
+    <li>Halt and refund a report in progress where we identify a breach of this Policy.</li>
+    <li>Decline to refund where the breach is wilful and we have already invested substantial work.</li>
+    <li>Report serious misuse to relevant authorities.</li>
+    <li>Permanently refuse future service to individuals whose conduct breaches this Policy.</li>
+  </ul>
+  <p>None of these are limited by the language elsewhere in the Terms of Service.</p>
+
+  <h2>5. Reporting concerns</h2>
+  <p>If you believe the service is being used against you in violation of this Policy, contact us at <a href={`mailto:${CONFIG.contactEmail}`}>{CONFIG.contactEmail}</a>. We take such reports seriously and will investigate. If you are in immediate danger, contact local emergency services first.</p>
+
+  <h2>6. Updates</h2>
+  <p>We may update this Policy. The version in effect at the time of your transaction governs that transaction. Material changes will be summarised at the top of the page.</p>
+</LegalLayout>

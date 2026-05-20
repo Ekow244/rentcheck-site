@@ -1,9 +1,165 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { CONFIG } from "../config";
 ---
-<Layout title="How it works — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl">
-    <h1 class="font-serif text-4xl md:text-5xl font-semibold">How it works</h1>
-    <p class="mt-4 text-ink-700">Full process explainer coming in the next build phase.</p>
+<Layout
+  title="How it works — RentCheck"
+  description="The full process from intake to report. What we do at each step, what's in the report, how risk is scored."
+>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-12 md:pt-20 max-w-3xl">
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold tracking-tight">How it works</h1>
+      <p class="mt-4 text-lg text-ink-700">
+        A clear, honest walkthrough — start to finish. The more you know about what we're doing, the better you can judge whether the report is worth the price.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-narrow py-12 grid md:grid-cols-[1fr_2fr] gap-10 max-w-5xl">
+      <aside class="md:sticky md:top-24 md:self-start">
+        <nav aria-label="On this page" class="text-sm">
+          <p class="font-semibold text-ink-900 mb-2">On this page</p>
+          <ol class="space-y-1.5 text-ink-600">
+            <li><a href="#step-1" class="hover:text-ink-900">1. You submit an intake</a></li>
+            <li><a href="#step-2" class="hover:text-ink-900">2. We confirm receipt</a></li>
+            <li><a href="#step-3" class="hover:text-ink-900">3. We investigate</a></li>
+            <li><a href="#step-4" class="hover:text-ink-900">4. We write the report</a></li>
+            <li><a href="#step-5" class="hover:text-ink-900">5. You receive the PDF</a></li>
+            <li><a href="#risk-bands" class="hover:text-ink-900">Risk band criteria</a></li>
+            <li><a href="#report-anatomy" class="hover:text-ink-900">Anatomy of the report</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="space-y-12">
+        <section id="step-1">
+          <h2 class="font-serif text-2xl font-semibold">Step 1 — You submit an intake</h2>
+          <p class="mt-3 text-ink-700">A four-step form that takes most people five minutes. You pick a tier, share what you know about the listing/landlord (or applicant), and upload any supporting screenshots, PDFs, or — for landlord-side checks — the signed consent form. State is preserved in your browser so a refresh won't wipe your progress.</p>
+          <p class="mt-3 text-ink-700">At the end you confirm consent and continue to Stripe. Your intake is delivered to us before payment so we know what's coming — but we don't start work until the charge clears.</p>
+        </section>
+
+        <section id="step-2">
+          <h2 class="font-serif text-2xl font-semibold">Step 2 — We confirm receipt</h2>
+          <p class="mt-3 text-ink-700">Within an hour during business days (typically much faster), you'll receive a confirmation email. If something's missing or unclear in the intake — a blurry screenshot, an address with a missing unit number — we'll reply once with a single follow-up.</p>
+          <p class="mt-3 text-ink-700">Landlord intakes that arrive without a signed consent form get a polite hold notice instead. We don't begin work without it.</p>
+        </section>
+
+        <section id="step-3">
+          <h2 class="font-serif text-2xl font-semibold">Step 3 — We investigate</h2>
+          <p class="mt-3 text-ink-700">This is where the bulk of the time goes. Depending on your tier, we run some or all of the following:</p>
+          <ul class="mt-4 space-y-3 text-ink-700">
+            <li class="flex gap-3">
+              <span class="font-semibold text-brand-700 flex-shrink-0">·</span>
+              <span><strong>Reverse image search</strong> on listing photos against Google Images, Yandex, and TinEye. Duplicate listings on Zillow, Realtor.ca, or in foreign markets are the #1 tell for scam listings.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-brand-700 flex-shrink-0">·</span>
+              <span><strong>Public record cross-reference</strong> against provincial land registries (where accessible), corporate registries, and court records.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-brand-700 flex-shrink-0">·</span>
+              <span><strong>Open-source intelligence (OSINT)</strong> — methodical search across the open web for the person's name, phone number, email, and any usernames/handles they've shared.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-brand-700 flex-shrink-0">·</span>
+              <span><strong>Market comparables</strong> — pulling listings within a 2-km radius and the same beds/baths to flag price outliers. A listing significantly below market is the second-most-common scam tell.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-brand-700 flex-shrink-0">·</span>
+              <span><strong>Conversation analysis</strong> — if you've uploaded message screenshots, we read them for urgency tactics, off-platform payment requests, location inconsistencies, and known scammer scripts.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-semibold text-brand-700 flex-shrink-0">·</span>
+              <span><strong>Reference contacts</strong> — for landlord-side Full Screen and Premium tiers, we phone the references and validate that they are who they say they are. A reference that's actually a friend posing as a landlord is something a credit pull will never catch.</span>
+            </li>
+          </ul>
+          <p class="mt-4 text-sm text-ink-600 italic">Everything is read and interpreted by a human. We don't pipeline this through an LLM and forward whatever comes out — though we do use AI tools to assist with summarisation and pattern recognition under human review.</p>
+        </section>
+
+        <section id="step-4">
+          <h2 class="font-serif text-2xl font-semibold">Step 4 — We write the report</h2>
+          <p class="mt-3 text-ink-700">We assign a risk band (see below), write up each finding with its source so you can verify, list what we couldn't verify, and give you a recommendation in plain English. Reports run 3–8 pages depending on tier and what we found.</p>
+        </section>
+
+        <section id="step-5">
+          <h2 class="font-serif text-2xl font-semibold">Step 5 — You receive the PDF</h2>
+          <p class="mt-3 text-ink-700">By email, within your SLA. Reports come from this domain; if you don't see one by the deadline, check spam first, then email <a href={`mailto:${CONFIG.contactEmail}`} class="underline">{CONFIG.contactEmail}</a> directly.</p>
+          <p class="mt-3 text-ink-700">If we miss your SLA by more than 2×, the report is refunded in full. See the <a href="/legal/refunds" class="underline">refund policy</a> for details.</p>
+        </section>
+
+        <section id="risk-bands" class="border-t border-ink-200 pt-12">
+          <h2 class="font-serif text-2xl font-semibold">Risk band criteria</h2>
+          <p class="mt-3 text-ink-700">Every report opens with one of four bands. Here's roughly what each means:</p>
+          <div class="mt-6 space-y-3">
+            <div class="card border-sage-200">
+              <div class="flex items-baseline justify-between">
+                <strong class="text-sage-700">Low risk</strong>
+                <span class="text-xs text-ink-500">~50–65% of reports</span>
+              </div>
+              <p class="mt-2 text-sm text-ink-700">All verifiable claims check out. No red flags in OSINT, no duplicate listings, no concerning communication patterns. We recommend proceeding with normal due diligence.</p>
+            </div>
+            <div class="card border-amber-200">
+              <div class="flex items-baseline justify-between">
+                <strong class="text-amber-700">Medium risk</strong>
+                <span class="text-xs text-ink-500">~25–35% of reports</span>
+              </div>
+              <p class="mt-2 text-sm text-ink-700">Most claims verify, but at least one finding is inconsistent or unverifiable. Usually means proceed with specific conditions (e.g. viewing before deposit, requesting additional documentation).</p>
+            </div>
+            <div class="card border-red-300">
+              <div class="flex items-baseline justify-between">
+                <strong class="text-red-700">High risk</strong>
+                <span class="text-xs text-ink-500">~8–15% of reports</span>
+              </div>
+              <p class="mt-2 text-sm text-ink-700">Multiple findings don't add up. Identity inconsistencies, undisclosed history, or significant communication red flags. Recommendation typically is to walk away or insist on in-person verification before any money changes hands.</p>
+            </div>
+            <div class="card border-red-500" style="border-color: var(--color-risk-critical);">
+              <div class="flex items-baseline justify-between">
+                <strong style="color: var(--color-risk-critical);">Critical risk</strong>
+                <span class="text-xs text-ink-500">~2–5% of reports</span>
+              </div>
+              <p class="mt-2 text-sm text-ink-700">Active indicators of fraud — duplicate listing from a known scam network, fabricated identity, eviction history aligned with current behaviour. We recommend not engaging further and provide the evidence in case you need to report it.</p>
+            </div>
+          </div>
+          <p class="mt-4 text-xs text-ink-500">Percentages are approximate based on internal data and will be refined over time.</p>
+        </section>
+
+        <section id="report-anatomy" class="border-t border-ink-200 pt-12">
+          <h2 class="font-serif text-2xl font-semibold">Anatomy of the report</h2>
+          <ol class="mt-6 space-y-4 text-ink-700">
+            <li>
+              <strong class="text-ink-900">Cover — Risk band &amp; summary.</strong>
+              <p class="text-sm text-ink-600 mt-1">First page tells you the headline. If you only read one page, this is it.</p>
+            </li>
+            <li>
+              <strong class="text-ink-900">Findings — one per topic.</strong>
+              <p class="text-sm text-ink-600 mt-1">Each numbered finding has a title, what we found, the source/method, and what it implies.</p>
+            </li>
+            <li>
+              <strong class="text-ink-900">Limitations.</strong>
+              <p class="text-sm text-ink-600 mt-1">Honest about what we couldn't verify and why. Usually because a record was paywalled, a registry was offline, or the subject has minimal public footprint.</p>
+            </li>
+            <li>
+              <strong class="text-ink-900">Recommendation.</strong>
+              <p class="text-sm text-ink-600 mt-1">Proceed, proceed with conditions, or walk away — with a one-paragraph justification.</p>
+            </li>
+            <li>
+              <strong class="text-ink-900">Methodology appendix.</strong>
+              <p class="text-sm text-ink-600 mt-1">Lists every source we consulted, including the ones that returned nothing. Useful if you want to spot-check.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-900 text-white">
+    <div class="container-narrow py-16 text-center">
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold">Ready when you are.</h2>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a href="/verify-landlord" class="btn btn-primary bg-white text-brand-800 hover:bg-brand-50">I'm a tenant →</a>
+        <a href="/verify-tenant" class="btn btn-outline bg-transparent text-white border-white/30 hover:bg-white/10">I'm a landlord →</a>
+      </div>
+    </div>
   </section>
 </Layout>

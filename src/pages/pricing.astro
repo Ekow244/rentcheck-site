@@ -1,9 +1,157 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PricingCard from "../components/PricingCard.astro";
+import { CONFIG } from "../config";
+
+const tenantTiers = [
+  { key: "quick" as const, bestFor: "Is this listing real?", features: ["Listing legitimacy & duplicate detection", "Reverse image search", "Basic platform reputation", "Risk band + summary"] },
+  { key: "full" as const, bestFor: "Should I send a deposit?", features: ["Everything in Quick Check", "Landlord identity verification", "Public ownership cross-reference", "Market price comparison", "Full PDF report with sources"] },
+  { key: "deep" as const, bestFor: "High-value or out-of-country move.", features: ["Everything in Full Check", "Deep OSINT on landlord", "Communication / conversation analysis", "Social media history review", "Written recommendation & 15-min call"] },
+];
+
+const landlordTiers = [
+  { key: "standard" as const, bestFor: "One quick screen for a single applicant.", features: ["Identity verification", "Eviction history check", "Address history consistency", "Risk band + summary"] },
+  { key: "full" as const, bestFor: "The right level for most decisions.", features: ["Everything in Standard", "Employment verification", "Social reputation signals", "Reference contact & validation", "Full PDF report with sources"] },
+  { key: "premium" as const, bestFor: "Higher-value units or multiple applicants.", features: ["Everything in Full Screen", "Deep behavioural OSINT", "Written tenancy recommendation", "Optional 15-min follow-up call"] },
+];
 ---
-<Layout title="Pricing — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl">
-    <h1 class="font-serif text-4xl md:text-5xl font-semibold">Pricing</h1>
-    <p class="mt-4 text-ink-700">Full comparison page coming in the next build phase. For tenant pricing, see <a href="/verify-landlord#pricing" class="underline">Verify a landlord</a>.</p>
+<Layout
+  title="Pricing — RentCheck"
+  description="Tenant and landlord verification pricing. Three tiers per side, all in Canadian dollars. Pay only after intake."
+>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-10 md:pt-20">
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold tracking-tight">Pricing</h1>
+      <p class="mt-4 text-lg text-ink-700 max-w-2xl">
+        Six tiers across both sides. Pay only after you've submitted the intake — no commitment until you reach Stripe. All prices in CAD.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-narrow pb-20">
+      <div class="flex justify-center mb-8">
+        <div class="inline-flex p-1 rounded-xl bg-ink-100 border border-ink-200" role="tablist" aria-label="Audience">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tenant-panel"
+            id="tenant-tab"
+            class="px-5 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-ink-900 shadow-sm"
+            data-tab="tenant"
+          >
+            I'm a tenant
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="landlord-panel"
+            id="landlord-tab"
+            class="px-5 py-2 rounded-lg text-sm font-semibold transition-colors text-ink-600 hover:text-ink-900"
+            data-tab="landlord"
+          >
+            I'm a landlord
+          </button>
+        </div>
+      </div>
+
+      <!-- Tenant panel -->
+      <div id="tenant-panel" role="tabpanel" aria-labelledby="tenant-tab" data-panel="tenant">
+        <div class="text-center mb-8">
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold">Verifying a landlord, listing, or property</h2>
+          <p class="mt-2 text-ink-600">Reports back in 24–72 hours.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+          {tenantTiers.map((tier) => {
+            const t = CONFIG.pricing.tenant[tier.key];
+            return (
+              <PricingCard
+                name={t.name}
+                price={t.price}
+                slaHours={t.slaHours}
+                popular={t.popular}
+                features={tier.features}
+                bestFor={tier.bestFor}
+                ctaHref={`/intake/tenant?tier=${tier.key}`}
+                ctaLabel={`Start a ${t.name}`}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Landlord panel -->
+      <div id="landlord-panel" role="tabpanel" aria-labelledby="landlord-tab" data-panel="landlord" hidden>
+        <div class="text-center mb-8">
+          <h2 class="font-serif text-2xl md:text-3xl font-semibold">Screening a prospective tenant</h2>
+          <p class="mt-2 text-ink-600">Requires a signed consent form from the applicant.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+          {landlordTiers.map((tier) => {
+            const t = CONFIG.pricing.landlord[tier.key];
+            return (
+              <PricingCard
+                name={t.name}
+                price={t.price}
+                slaHours={t.slaHours}
+                popular={t.popular}
+                features={tier.features}
+                bestFor={tier.bestFor}
+                ctaHref={`/intake/landlord?tier=${tier.key}`}
+                ctaLabel={`Start a ${t.name}`}
+              />
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Common: what's not included -->
+      <div class="mt-16 grid md:grid-cols-3 gap-5">
+        <div class="card">
+          <h3 class="font-semibold text-ink-900">No subscription</h3>
+          <p class="mt-2 text-sm text-ink-600">One-off purchases only. No auto-renewals, no annual fees, no cancellation calls.</p>
+        </div>
+        <div class="card">
+          <h3 class="font-semibold text-ink-900">No surprises</h3>
+          <p class="mt-2 text-sm text-ink-600">Pricing is in-page and final. No "starting from" pricing — what you see is what you pay.</p>
+        </div>
+        <div class="card">
+          <h3 class="font-semibold text-ink-900">Refund policy</h3>
+          <p class="mt-2 text-sm text-ink-600">If we can't perform the service or we miss your SLA by 2×, we refund in full. See <a href="/legal/refunds" class="underline">refund policy</a>.</p>
+        </div>
+      </div>
+    </div>
   </section>
 </Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+
+  const activate = (name: string) => {
+    tabs.forEach((tab) => {
+      const isActive = tab.dataset.tab === name;
+      tab.setAttribute("aria-selected", String(isActive));
+      tab.classList.toggle("bg-white", isActive);
+      tab.classList.toggle("text-ink-900", isActive);
+      tab.classList.toggle("shadow-sm", isActive);
+      tab.classList.toggle("text-ink-600", !isActive);
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== name;
+    });
+    if (window.location.hash !== `#${name}`) {
+      history.replaceState(null, "", `#${name}`);
+    }
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => activate(tab.dataset.tab ?? "tenant"));
+  });
+
+  // Respect URL hash on load (e.g. /pricing#landlord)
+  const initial = window.location.hash.replace("#", "");
+  if (initial === "landlord" || initial === "tenant") activate(initial);
+</script>

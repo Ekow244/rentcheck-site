@@ -1,9 +1,49 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import LegalLayout from "../../components/LegalLayout.astro";
+import { CONFIG } from "../../config";
 ---
-<Layout title="Refund Policy — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl prose">
-    <h1 class="font-serif text-4xl font-semibold">Refund Policy</h1>
-    <p class="mt-4 text-ink-700">Full draft coming in the next build phase.</p>
-  </section>
-</Layout>
+<LegalLayout
+  title="Refund Policy"
+  lastUpdated="2026-05-19"
+  description="When refunds are offered, when they are not, and how to request one."
+>
+  <p>We aim to be honest about what we sell and what we deliver. This policy sets out when refunds are offered.</p>
+
+  <h2>1. Full refund — we offer one in these cases</h2>
+  <ul>
+    <li><strong>Service cannot be performed.</strong> If, after reviewing your intake, we determine that we cannot meaningfully complete the report (for example: the subject of the inquiry has effectively zero public footprint and even our Quick / Standard tier work would return nothing usable), we refund in full and explain why.</li>
+    <li><strong>We breach the SLA by more than 2×.</strong> If your tier promises a 48-hour delivery and the report is still not in your inbox 96 hours after payment cleared (and consent, for landlord intakes), you may request a full refund.</li>
+    <li><strong>Misuse refusal.</strong> If we refuse service under the <a href="/legal/acceptable-use">Acceptable Use Policy</a> before substantive work has begun.</li>
+    <li><strong>Duplicate purchase.</strong> If you accidentally purchased the same tier twice for the same intake.</li>
+    <li><strong>Within 24 hours, no work started.</strong> If you change your mind within 24 hours of purchase and we have not begun substantive research on your case, we will refund in full.</li>
+  </ul>
+
+  <h2>2. Partial refund — case-by-case</h2>
+  <ul>
+    <li>If we have started but not completed work, we may offer a partial refund proportional to the work completed, in our reasonable discretion.</li>
+    <li>If the report is delivered but materially incomplete due to circumstances within our control, we may offer a partial refund or a no-cost re-run.</li>
+  </ul>
+
+  <h2>3. No refund</h2>
+  <ul>
+    <li><strong>For unwelcome findings.</strong> A report that returns information you didn't want to see is not grounds for refund. We sell the verification, not a particular result.</li>
+    <li><strong>For decisions made after the report.</strong> The report is one input into your decision. Outcomes from your decision (a deposit lost despite a clean report, a tenant who defaults despite a Standard Screen, etc.) are not refundable.</li>
+    <li><strong>For findings we could not verify.</strong> Our reports explicitly list what we couldn't verify. The absence of a finding is not a defect.</li>
+    <li><strong>For violations of the Acceptable Use Policy.</strong> Where we determine, after substantive work, that you breached the policy in obtaining the report.</li>
+  </ul>
+
+  <h2>4. How to request a refund</h2>
+  <p>Email <a href={`mailto:${CONFIG.contactEmail}`}>{CONFIG.contactEmail}</a> with:</p>
+  <ul>
+    <li>The email address you used at purchase.</li>
+    <li>Approximate date and tier of purchase.</li>
+    <li>The reason you are requesting a refund.</li>
+  </ul>
+  <p>We respond within two business days. Approved refunds are processed via Stripe and typically appear on your statement within 5–10 business days.</p>
+
+  <h2>5. Chargebacks</h2>
+  <p>If you initiate a chargeback before contacting us, we may be unable to issue a refund directly and the matter will be resolved through Stripe's dispute process. Please contact us first — it is faster and more reliable for both sides.</p>
+
+  <h2>6. Updates</h2>
+  <p>We may update this policy. The version in effect at the time of your transaction governs that transaction.</p>
+</LegalLayout>

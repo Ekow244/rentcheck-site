@@ -1,9 +1,49 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { CONFIG } from "../config";
 ---
-<Layout title="About — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl">
-    <h1 class="font-serif text-4xl md:text-5xl font-semibold">About</h1>
-    <p class="mt-4 text-ink-700">Coming in the next build phase.</p>
+<Layout
+  title="About — RentCheck"
+  description="A small artisan verification service, operated from Saskatchewan. Built because the gap between 'do it yourself' and 'hire a PI' was too wide for rental decisions."
+>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-12 md:pt-20 max-w-3xl">
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold tracking-tight">About RentCheck</h1>
+      <p class="mt-4 text-lg text-ink-700">A small service, built for a small problem with outsized stakes.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-narrow py-12 max-w-3xl space-y-8 text-ink-700 leading-relaxed">
+      <p>
+        Most people moving into a new rental don't need a private investigator. They need someone who'll spend two hours doing the diligence they'd do themselves if they had the time and knew where to look. Same for small landlords renting out a single suite — they don't need an enterprise screening subscription, they need a defensible check on one applicant.
+      </p>
+      <p>
+        We sit in that gap. Reports take 24 to 72 hours, cost between $49 and $279 CAD, and are written by a person who reads what they wrote before sending it.
+      </p>
+
+      <div class="border-l-4 border-brand-600 pl-5 py-1 my-8">
+        <p class="font-serif text-xl text-ink-900">"A few hours of patience now beats a year of regret."</p>
+      </div>
+
+      <h2 class="font-serif text-2xl font-semibold text-ink-900 mt-12">What we believe</h2>
+      <ul class="space-y-3">
+        <li><strong class="text-ink-900">Honesty about scope.</strong> A clean report doesn't mean a perfect tenancy. We tell you what we found <em>and</em> what we couldn't verify.</li>
+        <li><strong class="text-ink-900">Consent is non-negotiable.</strong> Landlord-side checks happen with the applicant's written consent — we provide the template, no exceptions.</li>
+        <li><strong class="text-ink-900">No discriminatory criteria.</strong> Reports surface tenancy-relevant facts. Protected grounds under provincial human-rights codes are explicitly excluded.</li>
+        <li><strong class="text-ink-900">No data hoarding.</strong> Intake data is deleted 90 days after report delivery. We don't build profiles.</li>
+        <li><strong class="text-ink-900">No subscription.</strong> One-off purchases, every time. The day you stop needing us is the day you stop paying us.</li>
+      </ul>
+
+      <h2 class="font-serif text-2xl font-semibold text-ink-900 mt-12">Where we're based</h2>
+      <p>
+        Operated from {CONFIG.jurisdiction}. Service is offered Canada-wide, with limited US cross-border coverage on the Deep and Premium tiers. We're not a registered private investigator — that's a regulated profession with a different legal scope. We're a verification service that uses public records, OSINT, and old-fashioned reading.
+      </p>
+
+      <h2 class="font-serif text-2xl font-semibold text-ink-900 mt-12">Get in touch</h2>
+      <p>
+        Email <a href={`mailto:${CONFIG.contactEmail}`} class="underline">{CONFIG.contactEmail}</a>. We typically reply within a few hours during business days.
+      </p>
+    </div>
   </section>
 </Layout>

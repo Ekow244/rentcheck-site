@@ -1,9 +1,74 @@
 ---
-import Layout from "../../layouts/Layout.astro";
+import LegalLayout from "../../components/LegalLayout.astro";
+import { CONFIG } from "../../config";
 ---
-<Layout title="Terms of Service — RentCheck">
-  <section class="container-narrow py-20 max-w-3xl prose">
-    <h1 class="font-serif text-4xl font-semibold">Terms of Service</h1>
-    <p class="mt-4 text-ink-700">Full draft coming in the next build phase.</p>
-  </section>
-</Layout>
+<LegalLayout title="Terms of Service" lastUpdated="2026-05-19" description="The terms governing your use of RentCheck's verification services.">
+  <p>These Terms of Service ("<strong>Terms</strong>") govern your access to and use of the services offered by {CONFIG.brandName} ("we", "us", or "our"), operated from {CONFIG.jurisdiction}. By submitting an intake or purchasing a verification report, you agree to these Terms.</p>
+
+  <h2>1. The service</h2>
+  <p>{CONFIG.brandName} provides one-off verification reports for residential rental situations. Two service lines are offered:</p>
+  <ul>
+    <li><strong>Tenant verification</strong> — reports purchased by prospective tenants concerning a landlord, rental listing, or property they are evaluating.</li>
+    <li><strong>Landlord verification</strong> — reports purchased by landlords concerning a prospective tenant, performed only with the tenant's documented written consent.</li>
+  </ul>
+  <p>Reports are prepared using publicly accessible information, open-source intelligence techniques, market comparables, and information you provide. We are not a private investigator, credit bureau, or law-enforcement-affiliated entity.</p>
+
+  <h2>2. Eligibility &amp; account-free use</h2>
+  <p>You must be at least 18 years old (or the age of majority in your jurisdiction, whichever is higher) and capable of forming a binding contract to use the service. The service does not require account creation; each purchase is treated as a discrete transaction.</p>
+
+  <h2>3. Your information &amp; representations</h2>
+  <p>By submitting an intake, you represent and warrant that:</p>
+  <ul>
+    <li>The information you provide is accurate to the best of your knowledge.</li>
+    <li>You have a legitimate tenancy-related reason to request the report (see the <a href="/legal/acceptable-use">Acceptable Use Policy</a>).</li>
+    <li>For tenant verification: the situation concerns a rental you are personally considering or assisting with on behalf of a household member or close family.</li>
+    <li>For landlord verification: you have obtained genuine, freely given written consent from the prospective tenant before submitting their information, and the signed consent form you upload is authentic.</li>
+  </ul>
+  <p>We may decline service or issue a refund where we believe these representations are not met. Knowingly providing false information may be reported to relevant authorities.</p>
+
+  <h2>4. Tiers, pricing &amp; payment</h2>
+  <p>Service tiers, pricing, and turnaround times ("SLA") are published on the website and accurate as of the time of purchase. All prices are in Canadian dollars and shown exclusive of any applicable taxes, which will be added at checkout if applicable.</p>
+  <p>Payment is processed by Stripe, Inc. We do not receive or store your full payment card details. By submitting a payment, you authorize the charge for the tier you have selected.</p>
+  <p>Reports are not commenced until payment has cleared and (for landlord intakes) the signed consent form has been received.</p>
+
+  <h2>5. Turnaround &amp; delivery</h2>
+  <p>SLA is measured in business hours from the time both (a) payment has cleared and (b) any required consent documentation has been received. Reports are delivered by email to the address you supply at intake.</p>
+  <p>If we miss the published SLA by more than two times its length, you are entitled to a full refund — see the <a href="/legal/refunds">Refund Policy</a> for details.</p>
+
+  <h2>6. Nature of the report; no guarantees</h2>
+  <p>The report is our considered professional opinion based on the information we were able to find at the time of preparation. It is informational and advisory only.</p>
+  <p>We do not guarantee:</p>
+  <ul>
+    <li>That the report will be exhaustive or that every relevant fact has been discovered.</li>
+    <li>That the subject will or will not behave as the report indicates.</li>
+    <li>Any particular outcome in your rental decision.</li>
+  </ul>
+  <p>You retain full responsibility for your rental decisions. The report is one input among several that you should consider.</p>
+
+  <h2>7. Limitation of liability</h2>
+  <p>To the maximum extent permitted by law, our aggregate liability arising out of or related to the service is limited to the amount you paid for the report in question. We are not liable for indirect, incidental, special, consequential, or punitive damages, including loss of deposit, loss of housing, loss of rental income, or loss of opportunity.</p>
+  <p>Nothing in these Terms limits liability that cannot be limited by applicable law (e.g. liability for fraud or for gross negligence causing personal injury).</p>
+
+  <h2>8. Use of the report</h2>
+  <p>The report is provided for your personal or business use in connection with the specific rental situation it concerns. You may share it with parties directly involved in your decision (parent, lawyer, co-signer, business partner, co-owner). You may not:</p>
+  <ul>
+    <li>Republish or sell the report.</li>
+    <li>Use the report to harass, defame, or unlawfully discriminate against the subject.</li>
+    <li>Aggregate reports to build a screening database or competing service.</li>
+  </ul>
+
+  <h2>9. Intellectual property</h2>
+  <p>The format, wording, methodology, and software underlying the report and the website are our intellectual property. Findings of fact within a delivered report belong to you for the limited purposes set out above.</p>
+
+  <h2>10. Modifications</h2>
+  <p>We may update these Terms from time to time. The version in effect at the time of your purchase governs that purchase. Material changes will be summarised on this page.</p>
+
+  <h2>11. Termination</h2>
+  <p>We may refuse or terminate service at our discretion if we believe these Terms or the <a href="/legal/acceptable-use">Acceptable Use Policy</a> have been violated. Where service is refused before substantive work has begun, you will receive a full refund.</p>
+
+  <h2>12. Governing law &amp; dispute resolution</h2>
+  <p>These Terms are governed by the laws of the Province of Saskatchewan and the federal laws of Canada applicable therein. The courts of Saskatchewan have exclusive jurisdiction over any dispute that cannot be resolved by negotiation.</p>
+
+  <h2>13. Contact</h2>
+  <p>Questions about these Terms: <a href={`mailto:${CONFIG.contactEmail}`}>{CONFIG.contactEmail}</a>.</p>
+</LegalLayout>

@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+interface Props {
+  title: string;
+  lastUpdated: string;
+  description?: string;
+}
+
+const { title, lastUpdated, description } = Astro.props;
+---
+<Layout title={`${title} — RentCheck`} description={description}>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-10 md:pt-20 max-w-3xl">
+      <p class="text-sm font-semibold text-brand-700 uppercase tracking-wider">Legal</p>
+      <h1 class="mt-2 font-serif text-4xl md:text-5xl font-semibold tracking-tight">{title}</h1>
+      <p class="mt-3 text-sm text-ink-500">Last updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-narrow pb-20 max-w-3xl">
+      <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 my-6 text-sm text-amber-900">
+        <strong class="font-semibold">Lawyer-review TODO.</strong> This is a starting draft prepared for the operator. It is not legal advice. Have a lawyer admitted in your jurisdiction review and adapt before the site is launched publicly.
+      </div>
+
+      <article class="prose-rentcheck text-ink-700 leading-relaxed space-y-5">
+        <slot />
+      </article>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .prose-rentcheck h2 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-ink-900);
+  }
+  .prose-rentcheck h3 {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-ink-900);
+  }
+  .prose-rentcheck p, .prose-rentcheck li {
+    line-height: 1.7;
+  }
+  .prose-rentcheck ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .prose-rentcheck ul li {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+  .prose-rentcheck strong { color: var(--color-ink-900); }
+  .prose-rentcheck a { text-decoration: underline; }
+</style>
