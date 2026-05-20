@@ -17,15 +17,17 @@ export const CONFIG = {
 
   // Public-facing email shown in the footer, contact links, and email correspondence.
   // Also the address Formspree should be configured to deliver to (set in Formspree dashboard).
-  contactEmail: env.PUBLIC_OPERATOR_EMAIL ?? "hello@rentcheck.ca",
+  // Using `||` (not `??`) so an empty env var still falls through to the default —
+  // GitHub Actions injects unset repo Variables as empty strings, not undefined.
+  contactEmail: env.PUBLIC_OPERATOR_EMAIL || "hello@rentcheck.ca",
 
   // Partner email — receives every intake as a CC via Formspree's `_cc` field.
   // Leave blank to disable the CC.
-  partnerEmail: env.PUBLIC_PARTNER_EMAIL ?? "",
+  partnerEmail: env.PUBLIC_PARTNER_EMAIL || "",
 
   // Formspree project endpoint. Create at https://formspree.io and paste the form URL here.
   // File uploads require a paid Formspree plan (Gold or higher) — free plans drop file attachments.
-  formspreeEndpoint: env.PUBLIC_FORMSPREE_ENDPOINT ?? "https://formspree.io/f/REPLACE_ME",
+  formspreeEndpoint: env.PUBLIC_FORMSPREE_ENDPOINT || "https://formspree.io/f/REPLACE_ME",
 
   // Stripe Payment Links — one per tier per side. Create at
   // https://dashboard.stripe.com/payment-links with the success URL pointing to

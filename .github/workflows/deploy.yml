@@ -34,14 +34,27 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # These are injected at build time so the static output contains the
-          # production email addresses and Formspree endpoint. Set them as
-          # GitHub repo Variables (Settings → Secrets and variables → Actions
-          # → Variables tab). They are NOT secrets — they appear in the
-          # generated HTML/JS and are visible to any site visitor.
+          # Injected at build time. Set them as GitHub repo Variables
+          # (Settings → Secrets and variables → Actions → Variables tab).
+          # They are NOT secrets — they appear in the built HTML.
           PUBLIC_OPERATOR_EMAIL: ${{ vars.PUBLIC_OPERATOR_EMAIL }}
           PUBLIC_PARTNER_EMAIL: ${{ vars.PUBLIC_PARTNER_EMAIL }}
           PUBLIC_FORMSPREE_ENDPOINT: ${{ vars.PUBLIC_FORMSPREE_ENDPOINT }}
+
+      # PREVIEW MODE — while the custom domain is not yet wired up, set repo
+      # Variable PREVIEW_MODE=1 to deploy to ekow244.github.io/rentcheck-site/.
+      # This step rewrites root-absolute paths to include the /rentcheck-site/
+      # subpath and removes the CNAME file from the build. Delete the
+      # PREVIEW_MODE variable (or set it to anything other than "1") once DNS
+      # is configured for the custom domain — the rest of the workflow stays
+      # the same.
+      - name: Rewrite paths for github.io subpath preview
+        if: vars.PREVIEW_MODE == '1'
+        run: |
+          find dist -type f \( -name "*.html" -o -name "*.js" \) \
+            -exec perl -pi -e 's@(href|src|action|content|formaction)="/(?!rentcheck-site)@$1="/rentcheck-site/@g' {} +
+          rm -f dist/CNAME
+          echo "Preview-mode rewrite applied. Site will be at https://ekow244.github.io/rentcheck-site/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
