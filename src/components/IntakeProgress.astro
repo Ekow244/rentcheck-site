@@ -1,0 +1,20 @@
+---
+interface Props {
+  steps: string[];
+}
+const { steps } = Astro.props;
+---
+<ol class="flex items-center justify-between gap-2 w-full" aria-label="Form progress" data-progress>
+  {steps.map((label, i) => (
+    <li class="flex-1 flex flex-col items-center gap-2 text-center" data-step-indicator={i + 1}>
+      <div class="w-full flex items-center gap-2">
+        {i > 0 && <span class="flex-1 h-px bg-ink-200" data-rail></span>}
+        <span class="w-8 h-8 rounded-full bg-ink-100 text-ink-500 font-semibold text-sm flex items-center justify-center border border-ink-200 transition-colors" data-bubble>
+          {i + 1}
+        </span>
+        {i < steps.length - 1 && <span class="flex-1 h-px bg-ink-200" data-rail></span>}
+      </div>
+      <span class="text-xs font-medium text-ink-600 hidden sm:block" data-label>{label}</span>
+    </li>
+  ))}
+</ol>

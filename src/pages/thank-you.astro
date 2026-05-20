@@ -1,0 +1,133 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CONFIG } from "../config";
+---
+<Layout
+  title="Thanks — we've got it from here"
+  description="Your intake has been received. Here's what happens next."
+>
+  <section class="bg-gradient-to-b from-sage-50 to-white">
+    <div class="container-narrow py-16 max-w-3xl">
+      <div class="card">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center flex-shrink-0">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 12 4 4 8-8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-3xl md:text-4xl font-semibold">Thanks — we've got it from here.</h1>
+            <p class="mt-3 text-ink-700" id="confirm-message">
+              Your intake has been received. A confirmation email is on its way.
+            </p>
+          </div>
+        </div>
+
+        <div id="pending-notice" class="hidden mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <strong>Payment not yet completed.</strong> Your intake is saved, but we won't begin work until payment clears. If you closed the Stripe tab by accident, email
+          <a href={`mailto:${CONFIG.contactEmail}`} class="underline font-semibold">{CONFIG.contactEmail}</a> and we'll send a fresh payment link.
+        </div>
+
+        <hr class="my-7 border-ink-200" />
+
+        <h2 class="font-serif text-xl font-semibold">What happens next</h2>
+        <ol class="mt-4 space-y-4">
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">1</span>
+            <div>
+              <p class="font-medium text-ink-900">We confirm your intake</p>
+              <p class="text-sm text-ink-600">You'll get a confirmation email within a few minutes. If anything's missing, we'll reach out.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">2</span>
+            <div>
+              <p class="font-medium text-ink-900">We investigate</p>
+              <p class="text-sm text-ink-600">Public records, OSINT, reverse image search, market comparables. A human reads the results — not a bot.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-7 h-7 rounded-full bg-brand-600 text-white text-sm font-semibold flex items-center justify-center flex-shrink-0">3</span>
+            <div>
+              <p class="font-medium text-ink-900">You receive your report</p>
+              <p class="text-sm text-ink-600">A PDF with a risk band, findings with sources, and a recommendation — delivered by email by <span id="sla-deadline" class="font-semibold text-ink-900">your deadline</span>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a id="add-to-calendar" download="rentcheck-deadline.ics" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="11" rx="1" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              <path d="M2 6h12M5 1v3M11 1v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Add deadline to calendar
+          </a>
+          <a href={`mailto:${CONFIG.contactEmail}`} class="btn btn-outline">Email us</a>
+        </div>
+      </div>
+
+      <div class="card mt-6">
+        <h3 class="font-serif text-lg font-semibold">A few things while you wait</h3>
+        <ul class="mt-3 space-y-2 text-sm text-ink-700">
+          <li>Don't send any money or sign anything before the report lands.</li>
+          <li>If new screenshots or messages come up, forward them to <a href={`mailto:${CONFIG.contactEmail}`} class="underline">{CONFIG.contactEmail}</a> with your name in the subject.</li>
+          <li>Reports come from this domain — check your spam folder if you don't see it by the deadline.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const tier = params.get("tier") ?? sessionStorage.getItem("rentcheck-last-tier") ?? "full";
+  const side = params.get("side") ?? sessionStorage.getItem("rentcheck-last-side") ?? "tenant";
+  const pending = params.get("pending") === "1";
+
+  if (pending) {
+    document.getElementById("pending-notice")?.classList.remove("hidden");
+  }
+
+  const slaMap: Record<string, Record<string, number>> = {
+    tenant: { quick: 24, full: 48, deep: 72 },
+    landlord: { standard: 48, full: 48, premium: 72 },
+  };
+  const hours = slaMap[side]?.[tier] ?? 48;
+  const deadline = new Date(Date.now() + hours * 60 * 60 * 1000);
+
+  const fmt = new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  const deadlineEl = document.getElementById("sla-deadline");
+  if (deadlineEl) deadlineEl.textContent = fmt.format(deadline);
+
+  // Build .ics file as a data URL
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const toIcs = (d: Date) =>
+    `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+  const dtstart = toIcs(deadline);
+  const dtend = toIcs(new Date(deadline.getTime() + 30 * 60 * 1000));
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//RentCheck//EN",
+    "BEGIN:VEVENT",
+    `UID:${Date.now()}@rentcheck.ca`,
+    `DTSTAMP:${toIcs(new Date())}`,
+    `DTSTART:${dtstart}`,
+    `DTEND:${dtend}`,
+    "SUMMARY:RentCheck report deadline",
+    "DESCRIPTION:Your verification report is due by this time. Check your email — and your spam folder.",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar" });
+  const url = URL.createObjectURL(blob);
+  const cal = document.getElementById("add-to-calendar") as HTMLAnchorElement | null;
+  if (cal) cal.href = url;
+</script>

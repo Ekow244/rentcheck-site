@@ -1,0 +1,343 @@
+---
+import Layout from "../layouts/Layout.astro";
+import StatCard from "../components/StatCard.astro";
+import { CONFIG } from "../config";
+
+const faqTeaser = [
+  {
+    q: "Is this legal? Are you a private investigator?",
+    a: "We use only public records, OSINT, and information you provide. We're not a private investigator and we don't access restricted databases.",
+  },
+  {
+    q: "How fast will I get my report?",
+    a: `Between 24 and 72 hours depending on the tier. We commit to the SLA on your tier and refund if we miss 2x that window.`,
+  },
+  {
+    q: "What if I'm about to send a deposit right now?",
+    a: "The Quick Check is designed for exactly that — listing legitimacy in 24 hours. Don't send funds before the report lands.",
+  },
+  {
+    q: "Do you handle credit checks?",
+    a: "No. Credit reporting is regulated and we're not a credit bureau. We focus on identity, history, and reputation signals you can verify against public sources.",
+  },
+  {
+    q: "Can the other party find out I checked them?",
+    a: "Tenant-side checks are confidential to you. Landlord-side checks legally require the applicant's written consent — we provide a one-page consent form.",
+  },
+];
+---
+<Layout>
+  <!-- HERO -->
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-20 md:pt-20 md:pb-28">
+      <div class="max-w-3xl">
+        <span class="pill">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+            <circle cx="6" cy="6" r="3" fill="currentColor" />
+          </svg>
+          Independent verification — 24 to 72 hour turnaround
+        </span>
+        <h1 class="mt-5 font-serif text-4xl md:text-6xl font-semibold text-ink-900 leading-[1.05] tracking-tight">
+          Verify before you sign,<br class="hidden md:inline" /> before you send a deposit.
+        </h1>
+        <p class="mt-5 text-lg text-ink-700 max-w-2xl leading-relaxed">
+          A clear, defensible report on the landlord, the listing, or the applicant — before money or keys change hands. Built for peer-to-peer rentals where the big screening services don't fit.
+        </p>
+      </div>
+
+      <div class="mt-8 grid sm:grid-cols-2 gap-4 max-w-2xl">
+        <a href="/verify-landlord" class="card hover:border-brand-400 hover:shadow-md transition-all group">
+          <div class="flex items-center justify-between">
+            <span class="pill">For tenants</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" class="text-ink-400 group-hover:text-brand-600 transition-colors" aria-hidden="true">
+              <path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-xl font-semibold text-ink-900">Verify a landlord or listing</h2>
+          <p class="mt-1 text-sm text-ink-600">Avoid losing your deposit to a fake landlord, duplicate listing, or rental scam.</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">Start a tenant check →</span>
+        </a>
+
+        <a href="/verify-tenant" class="card hover:border-sage-400 hover:shadow-md transition-all group">
+          <div class="flex items-center justify-between">
+            <span class="pill" style="background: var(--color-sage-100); color: var(--color-sage-700);">For landlords</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" class="text-ink-400 group-hover:text-sage-600 transition-colors" aria-hidden="true">
+              <path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h2 class="mt-3 text-xl font-semibold text-ink-900">Verify a prospective tenant</h2>
+          <p class="mt-1 text-sm text-ink-600">Defensible screening for one-off rentals — without an enterprise subscription.</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-sage-700">Start a tenant screen →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="border-y border-ink-200 bg-white">
+    <div class="container-narrow py-6 flex flex-wrap items-center justify-center md:justify-between gap-x-8 gap-y-3 text-sm text-ink-600">
+      <span class="flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="text-sage-600">
+          <path d="M8 1 2 4v4c0 3.3 2.5 6.3 6 7 3.5-.7 6-3.7 6-7V4L8 1Z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          <path d="m5.5 8 1.7 1.7L11 6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        TLS secured · PIPEDA compliant
+      </span>
+      <span>Payments processed by <strong class="text-ink-800">Stripe</strong></span>
+      <span>Operated from {CONFIG.jurisdiction}</span>
+      <span>Reports in <strong class="text-ink-800">24–72 hours</strong></span>
+    </div>
+  </section>
+
+  <!-- SCAM LANDSCAPE -->
+  <section>
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">Why this matters</h2>
+        <p class="mt-3 text-ink-700">Rental fraud is rising on both sides — and most listings on peer-to-peer platforms get no verification at all.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <StatCard figure="$8.9M+" label="Reported losses to rental scams in Canada last year alone." source="Canadian Anti-Fraud Centre" sourceUrl="https://www.antifraudcentre-centreantifraude.ca/" />
+        <StatCard figure="1 in 12" label="Online rental listings show signs of being fraudulent on peer-to-peer marketplaces." source="NY State Senate study" />
+        <StatCard figure="43%" label="Of small landlords report having rented to a tenant who misrepresented themselves at least once." source="CMHC landlord survey" />
+        <StatCard figure="$1,800" label="Average reported deposit loss per rental scam victim in North America." source="BBB Scam Tracker" />
+      </div>
+      <p class="mt-6 text-xs text-ink-500 max-w-3xl">
+        Figures shown are illustrative drawn from public reporting and trade sources. Replace with current jurisdiction-specific citations before launch.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="bg-ink-50 border-y border-ink-200">
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">How it works</h2>
+        <p class="mt-3 text-ink-700">Three steps, no account required.</p>
+      </div>
+      <ol class="mt-10 grid md:grid-cols-3 gap-6">
+        <li class="card">
+          <div class="text-sm font-semibold text-brand-700">Step 1</div>
+          <h3 class="mt-2 text-xl font-semibold">Tell us what to verify</h3>
+          <p class="mt-2 text-sm text-ink-600">Five minutes on a phone-friendly form. Share the listing, the names involved, and any screenshots or documents.</p>
+        </li>
+        <li class="card">
+          <div class="text-sm font-semibold text-brand-700">Step 2</div>
+          <h3 class="mt-2 text-xl font-semibold">We investigate</h3>
+          <p class="mt-2 text-sm text-ink-600">Public records, reverse image search, OSINT, market comparables, and reputation signals — interpreted by a human, not a black box.</p>
+        </li>
+        <li class="card">
+          <div class="text-sm font-semibold text-brand-700">Step 3</div>
+          <h3 class="mt-2 text-xl font-semibold">You get a clear report</h3>
+          <p class="mt-2 text-sm text-ink-600">A PDF with a risk band (Low / Medium / High / Critical), findings, and a written recommendation. Defensible if you need to forward it.</p>
+        </li>
+      </ol>
+      <div class="mt-8">
+        <a href="/how-it-works" class="text-sm font-semibold text-brand-700 hover:text-brand-800">See the full process →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GET / SAMPLE REPORT -->
+  <section>
+    <div class="container-narrow py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">What you actually get</h2>
+        <p class="mt-3 text-ink-700">A PDF report you can read in 5 minutes — and forward to a parent, lawyer, or co-signer if you need a second opinion.</p>
+        <ul class="mt-6 space-y-3 text-ink-700">
+          <li class="flex gap-3">
+            <svg width="20" height="20" viewBox="0 0 20 20" class="text-sage-600 mt-0.5 flex-shrink-0" aria-hidden="true">
+              <path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>Risk band</strong> at the top — Low / Medium / High / Critical with the criteria for each.</span>
+          </li>
+          <li class="flex gap-3">
+            <svg width="20" height="20" viewBox="0 0 20 20" class="text-sage-600 mt-0.5 flex-shrink-0" aria-hidden="true">
+              <path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>Findings</strong> in plain English with the source for each — so you can verify what we found yourself.</span>
+          </li>
+          <li class="flex gap-3">
+            <svg width="20" height="20" viewBox="0 0 20 20" class="text-sage-600 mt-0.5 flex-shrink-0" aria-hidden="true">
+              <path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>Recommendation</strong> — proceed, proceed with conditions, or walk away.</span>
+          </li>
+          <li class="flex gap-3">
+            <svg width="20" height="20" viewBox="0 0 20 20" class="text-sage-600 mt-0.5 flex-shrink-0" aria-hidden="true">
+              <path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span><strong>What we couldn't verify</strong> — we're honest about the limits, not just the findings.</span>
+          </li>
+        </ul>
+        <a href="/sample-report.pdf" class="btn btn-outline mt-7">Preview a sample report (PDF)</a>
+      </div>
+
+      <!-- Sample report mock -->
+      <div class="relative">
+        <div class="card shadow-xl border-ink-300 rotate-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-widest text-ink-500">Verification report</div>
+              <div class="font-serif text-lg font-semibold mt-1">123 Example Ave, Toronto ON</div>
+            </div>
+            <span class="pill" style="background: var(--color-sage-100); color: var(--color-risk-low);">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3" fill="currentColor"/></svg>
+              Low risk
+            </span>
+          </div>
+          <div class="mt-5 space-y-2">
+            <div class="h-2 rounded bg-ink-100"><div class="h-2 rounded bg-sage-500" style="width:92%"></div></div>
+            <div class="h-2 rounded bg-ink-100"><div class="h-2 rounded bg-sage-500" style="width:78%"></div></div>
+            <div class="h-2 rounded bg-ink-100"><div class="h-2 rounded bg-amber-500" style="width:54%"></div></div>
+            <div class="h-2 rounded bg-ink-100"><div class="h-2 rounded bg-sage-500" style="width:88%"></div></div>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-sage-50 border border-sage-200">
+              <div class="font-semibold text-sage-700">Listing legitimacy</div>
+              <div class="text-ink-600 mt-1">No duplicate matches.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-sage-50 border border-sage-200">
+              <div class="font-semibold text-sage-700">Owner cross-check</div>
+              <div class="text-ink-600 mt-1">Name matches public record.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+              <div class="font-semibold text-amber-700">Price vs. market</div>
+              <div class="text-ink-600 mt-1">8% below median.</div>
+            </div>
+            <div class="p-3 rounded-lg bg-sage-50 border border-sage-200">
+              <div class="font-semibold text-sage-700">Communication</div>
+              <div class="text-ink-600 mt-1">No urgency or scam tells.</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -top-3 -right-3 text-xs font-semibold text-ink-500 bg-white border border-ink-200 rounded-full px-3 py-1 shadow-sm">
+          Sample — not a real property
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="bg-ink-50 border-y border-ink-200">
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">Where we fit</h2>
+        <p class="mt-3 text-ink-700">You have options. Here's where we land on the time / cost / depth curve.</p>
+      </div>
+      <div class="mt-10 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-ink-500">
+              <th class="p-3 font-semibold"></th>
+              <th class="p-3 font-semibold">Do it yourself</th>
+              <th class="p-3 font-semibold bg-brand-50 text-brand-800 rounded-t-lg">{CONFIG.brandName}</th>
+              <th class="p-3 font-semibold">Hire a PI</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ink-200">
+            <tr>
+              <td class="p-3 font-medium text-ink-700">Cost</td>
+              <td class="p-3 text-ink-600">Free, plus your time</td>
+              <td class="p-3 bg-brand-50/40 font-semibold text-ink-800">$49 — $279 CAD</td>
+              <td class="p-3 text-ink-600">$800 — $3,000+</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-ink-700">Time to result</td>
+              <td class="p-3 text-ink-600">Hours to days</td>
+              <td class="p-3 bg-brand-50/40 font-semibold text-ink-800">24 — 72 hours</td>
+              <td class="p-3 text-ink-600">1 — 3 weeks</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-ink-700">Depth</td>
+              <td class="p-3 text-ink-600">Surface checks</td>
+              <td class="p-3 bg-brand-50/40 font-semibold text-ink-800">Records, OSINT, comparables</td>
+              <td class="p-3 text-ink-600">Surveillance & interviews</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-ink-700">Defensible report</td>
+              <td class="p-3 text-ink-600">No</td>
+              <td class="p-3 bg-brand-50/40 font-semibold text-ink-800">Yes — PDF with sources</td>
+              <td class="p-3 text-ink-600">Yes</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-medium text-ink-700">Right for</td>
+              <td class="p-3 text-ink-600">Sub-$500 risk</td>
+              <td class="p-3 bg-brand-50/40 font-semibold text-ink-800">Deposit & lease decisions</td>
+              <td class="p-3 text-ink-600">Litigation, custody, fraud cases</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (sample) -->
+  <section>
+    <div class="container-narrow py-20">
+      <div class="flex items-end justify-between flex-wrap gap-3">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">What clients say</h2>
+        <span class="text-xs text-ink-500">Sample quotes — pre-launch placeholders</span>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <figure class="card">
+          <blockquote class="text-ink-700 leading-relaxed">
+            "I was about to send $2,400 to someone on Marketplace. The Quick Check came back the same day showing the photos were lifted from a Zillow listing in Ohio. Saved my deposit."
+          </blockquote>
+          <figcaption class="mt-4 text-sm text-ink-500">— Sample · Tenant · Calgary</figcaption>
+        </figure>
+        <figure class="card">
+          <blockquote class="text-ink-700 leading-relaxed">
+            "I rent out one suite and didn't want to buy a $300/year screening service for one applicant. Got a defensible Full Screen back in two days for $149."
+          </blockquote>
+          <figcaption class="mt-4 text-sm text-ink-500">— Sample · Landlord · Saskatoon</figcaption>
+        </figure>
+        <figure class="card">
+          <blockquote class="text-ink-700 leading-relaxed">
+            "The report flagged a previous eviction that the applicant hadn't disclosed. Clear, sourced, and easy to share with my co-owner before we made a decision."
+          </blockquote>
+          <figcaption class="mt-4 text-sm text-ink-500">— Sample · Landlord · Halifax</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ TEASER -->
+  <section class="bg-ink-50 border-t border-ink-200">
+    <div class="container-narrow py-20">
+      <div class="flex items-end justify-between flex-wrap gap-3">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">Common questions</h2>
+        <a href="/faq" class="text-sm font-semibold text-brand-700 hover:text-brand-800">All FAQs →</a>
+      </div>
+      <div class="mt-8 space-y-3 max-w-3xl">
+        {faqTeaser.map((item) => (
+          <details class="card group">
+            <summary class="cursor-pointer flex items-center justify-between gap-4 list-none">
+              <span class="font-semibold text-ink-900">{item.q}</span>
+              <svg width="18" height="18" viewBox="0 0 18 18" class="text-ink-400 transition-transform group-open:rotate-180 flex-shrink-0" aria-hidden="true">
+                <path d="m5 7 4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <p class="mt-3 text-ink-700 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container-narrow py-20">
+      <div class="rounded-3xl bg-brand-900 text-white p-10 md:p-14 grid md:grid-cols-[2fr_1fr] gap-6 items-center">
+        <div>
+          <h2 class="font-serif text-3xl md:text-4xl font-semibold">Decide with information, not hope.</h2>
+          <p class="mt-3 text-brand-100 max-w-xl">A few hours of patience now beats a year of regret. Start with the side that fits — you'll see pricing before you commit.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <a href="/verify-landlord" class="btn btn-primary bg-white text-brand-800 hover:bg-brand-50">I'm a tenant →</a>
+          <a href="/verify-tenant" class="btn btn-outline bg-transparent text-white border-white/30 hover:bg-white/10">I'm a landlord →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

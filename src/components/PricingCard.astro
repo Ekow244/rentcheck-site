@@ -1,0 +1,63 @@
+---
+interface Props {
+  name: string;
+  price: number;
+  currency?: string;
+  slaHours: number;
+  popular?: boolean;
+  features: string[];
+  bestFor: string;
+  ctaHref: string;
+  ctaLabel?: string;
+}
+
+const {
+  name,
+  price,
+  currency = "CAD",
+  slaHours,
+  popular = false,
+  features,
+  bestFor,
+  ctaHref,
+  ctaLabel = `Start a ${name}`,
+} = Astro.props;
+---
+<div
+  class:list={[
+    "card flex flex-col h-full relative",
+    popular ? "ring-2 ring-brand-600 shadow-lg" : "",
+  ]}
+>
+  {popular && (
+    <span class="absolute -top-3 left-1/2 -translate-x-1/2 pill bg-brand-600 text-white">Most popular</span>
+  )}
+  <div class="flex items-baseline justify-between">
+    <h3 class="text-xl font-semibold text-ink-900">{name}</h3>
+    <span class="text-xs text-ink-500 font-medium">{slaHours}h turnaround</span>
+  </div>
+  <p class="text-sm text-ink-600 mt-1">{bestFor}</p>
+
+  <div class="mt-4 flex items-baseline gap-1">
+    <span class="text-4xl font-serif font-semibold text-ink-900">${price}</span>
+    <span class="text-sm text-ink-500">{currency}</span>
+  </div>
+
+  <ul class="mt-5 space-y-2 text-sm text-ink-700 flex-1">
+    {features.map((f) => (
+      <li class="flex gap-2">
+        <svg width="18" height="18" viewBox="0 0 20 20" class="text-sage-600 mt-0.5 flex-shrink-0" aria-hidden="true">
+          <path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{f}</span>
+      </li>
+    ))}
+  </ul>
+
+  <a
+    href={ctaHref}
+    class:list={["btn mt-6 w-full", popular ? "btn-primary" : "btn-outline"]}
+  >
+    {ctaLabel}
+  </a>
+</div>

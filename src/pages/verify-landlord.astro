@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FeatureCard from "../components/FeatureCard.astro";
+import PricingCard from "../components/PricingCard.astro";
+import { CONFIG } from "../config";
+
+const checks = [
+  {
+    icon: "search" as const,
+    title: "Listing legitimacy",
+    body: "Reverse image search, duplicate-listing detection across Kijiji/Facebook/Craigslist, listing age, and platform reputation flags.",
+  },
+  {
+    icon: "id" as const,
+    title: "Landlord identity",
+    body: "Name vs. claimed identity, online presence consistency, voter / business / professional registry cross-references where public.",
+  },
+  {
+    icon: "home" as const,
+    title: "Property ownership",
+    body: "Where public land registries are accessible (varies by province), we cross-check that the person you're dealing with controls the property.",
+  },
+  {
+    icon: "tag" as const,
+    title: "Price vs. market",
+    body: "We pull comparable rentals in the area and flag listings that are suspiciously underpriced — the #1 scam tell.",
+  },
+  {
+    icon: "star" as const,
+    title: "Online reputation",
+    body: "Reviews, complaint forums, social presence, and previous landlord behaviour signals across the open web.",
+  },
+  {
+    icon: "chat" as const,
+    title: "Communication red flags",
+    body: "If you upload screenshots, we analyse the conversation for urgency tactics, off-platform payment pressure, and known scam scripts.",
+  },
+];
+
+const t = CONFIG.pricing.tenant;
+const tiers = [
+  {
+    key: "quick",
+    bestFor: "Is this listing real?",
+    features: [
+      "Listing legitimacy & duplicate detection",
+      "Reverse image search",
+      "Basic platform reputation check",
+      "Risk band + 1-paragraph summary",
+    ],
+  },
+  {
+    key: "full",
+    bestFor: "Should I send a deposit?",
+    features: [
+      "Everything in Quick Check",
+      "Landlord identity verification",
+      "Public ownership cross-reference",
+      "Market price comparison",
+      "Full PDF report with sources",
+    ],
+  },
+  {
+    key: "deep",
+    bestFor: "High-value or out-of-country move.",
+    features: [
+      "Everything in Full Check",
+      "Deep OSINT on landlord",
+      "Communication / conversation analysis",
+      "Social media history review",
+      "Written recommendation & 15-min call",
+    ],
+  },
+] as const;
+---
+<Layout
+  title="Verify a landlord or rental listing — RentCheck"
+  description="Independent verification of a landlord, listing, and property before you send a deposit. Reports in 24–72 hours."
+>
+  <!-- HERO -->
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-14 pb-16 md:pt-20 md:pb-20">
+      <span class="pill">For tenants</span>
+      <h1 class="mt-4 font-serif text-4xl md:text-5xl font-semibold tracking-tight leading-tight max-w-3xl">
+        Don't lose your deposit to a fake landlord.
+      </h1>
+      <p class="mt-5 text-lg text-ink-700 max-w-2xl leading-relaxed">
+        If a Kijiji, Marketplace, or Craigslist listing looks great and the landlord wants money before a viewing — that's exactly when this report exists. We verify the listing, the owner, and the asking price in 24 to 72 hours.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#pricing" class="btn btn-primary">See pricing</a>
+        <a href="#what-we-check" class="btn btn-outline">What we check</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE CHECK -->
+  <section id="what-we-check">
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">What we check</h2>
+        <p class="mt-3 text-ink-700">Six layers of verification. The higher the tier, the more of these we run and the deeper we go.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {checks.map((c) => <FeatureCard {...c} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="bg-ink-50 border-y border-ink-200">
+    <div class="container-narrow py-20">
+      <div class="max-w-2xl">
+        <h2 class="font-serif text-3xl md:text-4xl font-semibold">Tenant pricing</h2>
+        <p class="mt-3 text-ink-700">Three tiers, all in Canadian dollars. Pay only after you submit the intake — no commitment until you reach Stripe.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-5 lg:gap-6">
+        {tiers.map((tier) => (
+          <PricingCard
+            name={t[tier.key].name}
+            price={t[tier.key].price}
+            slaHours={t[tier.key].slaHours}
+            popular={t[tier.key].popular}
+            features={tier.features}
+            bestFor={tier.bestFor}
+            ctaHref={`/intake/tenant?tier=${tier.key}`}
+            ctaLabel={`Start a ${t[tier.key].name}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DON'T DO -->
+  <section>
+    <div class="container-narrow py-20">
+      <div class="grid md:grid-cols-[1fr_2fr] gap-10">
+        <div>
+          <h2 class="font-serif text-3xl md:text-4xl font-semibold">What we don't do</h2>
+          <p class="mt-3 text-ink-700">We'd rather under-promise. Here's what's outside our scope.</p>
+        </div>
+        <ul class="space-y-4 text-ink-700">
+          <li class="card">
+            <strong class="text-ink-900">We don't run credit checks.</strong>
+            <p class="mt-1 text-sm text-ink-600">Credit reporting is regulated. We're not a credit bureau and we don't pull credit scores.</p>
+          </li>
+          <li class="card">
+            <strong class="text-ink-900">We don't access restricted databases.</strong>
+            <p class="mt-1 text-sm text-ink-600">We use only public records, OSINT, and what you provide us. No paid PI databases, no law-enforcement tools.</p>
+          </li>
+          <li class="card">
+            <strong class="text-ink-900">We don't guarantee outcomes.</strong>
+            <p class="mt-1 text-sm text-ink-600">A clean report reduces risk but can't eliminate it. We tell you what we found and what we couldn't verify — you decide.</p>
+          </li>
+          <li class="card">
+            <strong class="text-ink-900">We don't contact the landlord on your behalf.</strong>
+            <p class="mt-1 text-sm text-ink-600">Tenant checks are confidential to you. We never disclose to the landlord that a check was run.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-900 text-white">
+    <div class="container-narrow py-16 text-center">
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold">Five minutes now. No regret later.</h2>
+      <p class="mt-3 text-brand-100 max-w-xl mx-auto">Most intakes take less time than reading this page. Reports back in {CONFIG.sla.tenant.full} hours on the Full Check.</p>
+      <a href="/intake/tenant?tier=full" class="btn btn-primary bg-white text-brand-800 hover:bg-brand-50 mt-6">Start a Full Check — $129 CAD</a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,449 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import IntakeProgress from "../../components/IntakeProgress.astro";
+import { CONFIG } from "../../config";
+
+const steps = ["The rental", "The landlord", "About you", "Confirm & pay"];
+---
+<Layout
+  title="Start your tenant check — RentCheck"
+  description="Submit the details we need to verify the landlord and listing. Five minutes."
+>
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="container-narrow pt-10 pb-6 max-w-3xl">
+      <a href="/verify-landlord" class="text-sm text-ink-600 hover:text-ink-900 inline-flex items-center gap-1">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <path d="m8 3-4 4 4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to tenant verification
+      </a>
+      <h1 class="mt-3 font-serif text-3xl md:text-4xl font-semibold">Start your tenant check</h1>
+      <p class="mt-2 text-ink-700">Five minutes. You'll see your tier and final price on the last step before paying.</p>
+    </div>
+  </section>
+
+  <div class="container-narrow pb-20 max-w-3xl">
+    <div class="card mt-2">
+      <IntakeProgress steps={steps} />
+    </div>
+
+    <form
+      id="tenant-intake"
+      class="mt-6 space-y-6"
+      data-formspree={CONFIG.formspreeEndpoint}
+      data-stripe-quick={CONFIG.stripePaymentLinks.tenant.quick}
+      data-stripe-full={CONFIG.stripePaymentLinks.tenant.full}
+      data-stripe-deep={CONFIG.stripePaymentLinks.tenant.deep}
+      data-file-upload-url={CONFIG.fileUploadUrl}
+      data-storage-key="rentcheck-intake-tenant"
+      novalidate
+    >
+      <input type="hidden" name="_form" value="tenant-intake" />
+      <input type="hidden" name="_subject" value="RentCheck — new tenant intake" />
+      <input type="hidden" name="tier" id="tier-field" value="full" />
+
+      <!-- STEP 1: The rental -->
+      <fieldset class="card" data-step="1">
+        <legend class="font-serif text-xl font-semibold">About the rental</legend>
+        <p class="text-sm text-ink-600 mt-1">Where is this place and how did you find it?</p>
+
+        <div class="mt-6 grid gap-4">
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">Listing URL <span class="text-ink-400 font-normal">(optional but helpful)</span></span>
+            <input type="url" name="listing_url" placeholder="https://kijiji.ca/..." class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">Property address <span class="text-red-600">*</span></span>
+            <input type="text" name="property_address" required placeholder="123 Main St, City, Province" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+          </label>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-ink-800">Monthly rent (CAD) <span class="text-red-600">*</span></span>
+              <input type="number" name="monthly_rent" required min="1" placeholder="2200" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium text-ink-800">Listing platform <span class="text-red-600">*</span></span>
+              <select name="platform" required class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg bg-white focus:border-brand-500">
+                <option value="">Choose one…</option>
+                <option>Kijiji</option>
+                <option>Facebook Marketplace</option>
+                <option>Craigslist</option>
+                <option>Zumper</option>
+                <option>PadMapper</option>
+                <option>Word of mouth</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">Intended move-in date <span class="text-red-600">*</span></span>
+            <input type="date" name="move_in_date" required class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+          </label>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" class="btn btn-primary" data-next>Continue →</button>
+        </div>
+      </fieldset>
+
+      <!-- STEP 2: The landlord -->
+      <fieldset class="card hidden" data-step="2">
+        <legend class="font-serif text-xl font-semibold">About the landlord</legend>
+        <p class="text-sm text-ink-600 mt-1">Whatever you know — even rough is fine.</p>
+
+        <div class="mt-6 grid gap-4">
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">Landlord name (as given) <span class="text-red-600">*</span></span>
+            <input type="text" name="landlord_name" required class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+          </label>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-ink-800">Phone number</span>
+              <input type="tel" name="landlord_phone" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium text-ink-800">Email</span>
+              <input type="email" name="landlord_email" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">Any social or web links they've shared</span>
+            <textarea name="landlord_links" rows="2" placeholder="Facebook profile, business website, LinkedIn…" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500"></textarea>
+          </label>
+
+          <fieldset class="block">
+            <legend class="text-sm font-medium text-ink-800 mb-2">How have you communicated so far?</legend>
+            <div class="flex flex-wrap gap-3 text-sm">
+              {["In person", "Phone call", "Text / WhatsApp", "Email", "Marketplace chat only"].map((opt) => (
+                <label class="inline-flex items-center gap-2 px-3 py-2 border border-ink-200 rounded-lg bg-white">
+                  <input type="checkbox" name="communication_modes" value={opt} class="accent-brand-600" />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button type="button" class="btn btn-outline" data-prev>← Back</button>
+          <button type="button" class="btn btn-primary" data-next>Continue →</button>
+        </div>
+      </fieldset>
+
+      <!-- STEP 3: About you -->
+      <fieldset class="card hidden" data-step="3">
+        <legend class="font-serif text-xl font-semibold">About you & your concerns</legend>
+        <p class="text-sm text-ink-600 mt-1">Where to send the report, and anything specific you want us to focus on.</p>
+
+        <div class="mt-6 grid gap-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-ink-800">Your name <span class="text-red-600">*</span></span>
+              <input type="text" name="your_name" required class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium text-ink-800">Email for the report <span class="text-red-600">*</span></span>
+              <input type="email" name="email" required class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">What concerns you most about this listing?</span>
+            <textarea name="concerns" rows="4" placeholder="Price seems low, landlord wants e-transfer before viewing, photos look stocky…" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500"></textarea>
+          </label>
+
+          <div class="rounded-xl bg-brand-50 border border-brand-200 p-4">
+            <div class="flex items-start gap-3">
+              <svg width="22" height="22" viewBox="0 0 22 22" class="text-brand-700 mt-0.5 flex-shrink-0" aria-hidden="true">
+                <circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                <path d="M11 7v5m0 3.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <div class="text-sm text-ink-700">
+                <p class="font-semibold text-ink-900">Have screenshots or PDFs?</p>
+                <p class="mt-1">Upload to our secure drop folder — link below. Include your name in the filename so we can match it to this intake.</p>
+                <a id="upload-link" target="_blank" rel="noopener" class="mt-2 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800">
+                  Open upload folder →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-ink-800">If you've uploaded files, paste the file names (optional)</span>
+            <input type="text" name="uploaded_files" placeholder="screenshot-1.png, lease-draft.pdf" class="mt-1 w-full px-3 py-2.5 border border-ink-300 rounded-lg focus:border-brand-500" />
+          </label>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+          <button type="button" class="btn btn-outline" data-prev>← Back</button>
+          <button type="button" class="btn btn-primary" data-next>Continue →</button>
+        </div>
+      </fieldset>
+
+      <!-- STEP 4: Confirm & pay -->
+      <fieldset class="card hidden" data-step="4">
+        <legend class="font-serif text-xl font-semibold">Confirm & pay</legend>
+        <p class="text-sm text-ink-600 mt-1">Pick your tier, review the consent terms, then continue to secure checkout.</p>
+
+        <div class="mt-6 space-y-4">
+          <div>
+            <span class="block text-sm font-medium text-ink-800 mb-2">Selected tier</span>
+            <div class="grid sm:grid-cols-3 gap-3" role="radiogroup">
+              {(["quick", "full", "deep"] as const).map((key) => {
+                const t = CONFIG.pricing.tenant[key];
+                return (
+                  <label class="cursor-pointer">
+                    <input type="radio" name="tier_select" value={key} class="peer sr-only" checked={key === "full"} />
+                    <div class="p-4 rounded-xl border border-ink-200 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:ring-2 peer-checked:ring-brand-600 transition-all">
+                      <div class="font-semibold text-ink-900">{t.name}</div>
+                      <div class="text-2xl font-serif font-semibold text-ink-900 mt-1">${t.price}<span class="text-sm font-normal text-ink-500"> CAD</span></div>
+                      <div class="text-xs text-ink-500 mt-1">{t.slaHours}h turnaround</div>
+                    </div>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-ink-200 p-4 bg-ink-50">
+            <p class="text-sm font-medium text-ink-900">Summary</p>
+            <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm" id="summary"></dl>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" name="consent_terms" required class="mt-1 accent-brand-600 flex-shrink-0" />
+              <span class="text-sm text-ink-700">I agree to the <a href="/legal/terms" target="_blank" class="underline">Terms of Service</a>, <a href="/legal/privacy" target="_blank" class="underline">Privacy Policy</a>, and <a href="/legal/acceptable-use" target="_blank" class="underline">Acceptable Use Policy</a>.</span>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" name="consent_own" required class="mt-1 accent-brand-600 flex-shrink-0" />
+              <span class="text-sm text-ink-700">This check concerns a rental I am personally considering — not surveillance or harassment of another person.</span>
+            </label>
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" name="consent_accurate" required class="mt-1 accent-brand-600 flex-shrink-0" />
+              <span class="text-sm text-ink-700">The information I've provided is accurate to the best of my knowledge.</span>
+            </label>
+          </div>
+
+          <div data-form-error class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3" role="alert"></div>
+        </div>
+
+        <div class="mt-6 flex justify-between gap-3 flex-wrap">
+          <button type="button" class="btn btn-outline" data-prev>← Back</button>
+          <button type="submit" class="btn btn-primary" data-submit>
+            <span data-submit-label>Continue to secure payment →</span>
+            <span data-submit-loading class="hidden">Submitting…</span>
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-ink-500">You'll be redirected to Stripe to complete payment. Your details are submitted to us before payment so we can begin work as soon as it clears.</p>
+      </fieldset>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  type Tier = "quick" | "full" | "deep";
+
+  const form = document.getElementById("tenant-intake") as HTMLFormElement | null;
+  if (form) {
+    const storageKey = form.dataset.storageKey ?? "rentcheck-intake-tenant";
+    const formspreeEndpoint = form.dataset.formspree ?? "";
+    const stripeLinks: Record<Tier, string> = {
+      quick: form.dataset.stripeQuick ?? "",
+      full: form.dataset.stripeFull ?? "",
+      deep: form.dataset.stripeDeep ?? "",
+    };
+    const uploadUrl = form.dataset.fileUploadUrl ?? "";
+    const uploadLink = document.getElementById("upload-link") as HTMLAnchorElement | null;
+    if (uploadLink && uploadUrl) uploadLink.href = uploadUrl;
+
+    const stepFieldsets = Array.from(form.querySelectorAll<HTMLFieldSetElement>("[data-step]"));
+    const indicators = Array.from(document.querySelectorAll<HTMLElement>("[data-step-indicator]"));
+    const summary = document.getElementById("summary");
+    const errorBox = form.querySelector<HTMLDivElement>("[data-form-error]");
+
+    const tierField = document.getElementById("tier-field") as HTMLInputElement;
+    const params = new URLSearchParams(window.location.search);
+    const initialTier = (params.get("tier") as Tier) ?? "full";
+    if (["quick", "full", "deep"].includes(initialTier)) {
+      tierField.value = initialTier;
+      const radio = form.querySelector<HTMLInputElement>(`input[name="tier_select"][value="${initialTier}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    let currentStep = 1;
+
+    // Restore from sessionStorage
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "{}");
+      for (const [k, v] of Object.entries(saved)) {
+        const fields = form.querySelectorAll<HTMLInputElement>(`[name="${CSS.escape(k)}"]`);
+        if (!fields.length) continue;
+        if (fields[0].type === "checkbox") {
+          const values = Array.isArray(v) ? v : [v];
+          fields.forEach((f) => { if (values.includes(f.value)) f.checked = true; });
+        } else if (fields[0].type === "radio") {
+          fields.forEach((f) => { if (f.value === v) f.checked = true; });
+        } else {
+          (fields[0] as HTMLInputElement).value = String(v ?? "");
+        }
+      }
+    } catch {}
+
+    const saveState = () => {
+      const data: Record<string, unknown> = {};
+      new FormData(form).forEach((value, key) => {
+        if (key in data) {
+          const existing = data[key];
+          data[key] = Array.isArray(existing) ? [...existing, value] : [existing, value];
+        } else {
+          data[key] = value;
+        }
+      });
+      sessionStorage.setItem(storageKey, JSON.stringify(data));
+    };
+    form.addEventListener("input", saveState);
+    form.addEventListener("change", saveState);
+
+    const showStep = (n: number) => {
+      currentStep = n;
+      stepFieldsets.forEach((fs) => {
+        const stepNum = Number(fs.dataset.step);
+        fs.classList.toggle("hidden", stepNum !== n);
+      });
+      indicators.forEach((el) => {
+        const num = Number(el.dataset.stepIndicator);
+        const bubble = el.querySelector<HTMLElement>("[data-bubble]");
+        if (!bubble) return;
+        bubble.classList.remove("bg-ink-100", "text-ink-500", "bg-brand-600", "text-white", "bg-sage-100", "text-sage-700");
+        if (num < n) {
+          bubble.classList.add("bg-sage-100", "text-sage-700");
+          bubble.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 7 3 3 5-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        } else if (num === n) {
+          bubble.classList.add("bg-brand-600", "text-white");
+          bubble.textContent = String(num);
+        } else {
+          bubble.classList.add("bg-ink-100", "text-ink-500");
+          bubble.textContent = String(num);
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (n === 4) renderSummary();
+    };
+
+    const validateStep = (n: number): boolean => {
+      const fs = stepFieldsets.find((f) => Number(f.dataset.step) === n);
+      if (!fs) return true;
+      const required = fs.querySelectorAll<HTMLInputElement>("[required]");
+      for (const field of required) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          field.focus();
+          return false;
+        }
+      }
+      return true;
+    };
+
+    form.querySelectorAll<HTMLButtonElement>("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (validateStep(currentStep)) showStep(currentStep + 1);
+      });
+    });
+    form.querySelectorAll<HTMLButtonElement>("[data-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => showStep(currentStep - 1));
+    });
+
+    // Tier radios update hidden tier field + summary
+    form.querySelectorAll<HTMLInputElement>('input[name="tier_select"]').forEach((r) => {
+      r.addEventListener("change", () => {
+        tierField.value = r.value;
+        renderSummary();
+      });
+    });
+
+    function renderSummary() {
+      if (!summary) return;
+      const data = new FormData(form);
+      const tier = (data.get("tier_select") || "full") as Tier;
+      const tiers = {
+        quick: { name: "Quick Check", price: 49, sla: 24 },
+        full: { name: "Full Check", price: 129, sla: 48 },
+        deep: { name: "Deep Check", price: 249, sla: 72 },
+      } as const;
+      const t = tiers[tier];
+      const rows: [string, string][] = [
+        ["Tier", t.name],
+        ["Price", `$${t.price} CAD`],
+        ["Delivery", `Within ${t.sla} hours of payment`],
+        ["Property", String(data.get("property_address") || "—")],
+        ["Report to", String(data.get("email") || "—")],
+      ];
+      summary.innerHTML = rows
+        .map(([k, v]) => `<dt class="text-ink-500">${k}</dt><dd class="text-ink-900 font-medium">${v}</dd>`)
+        .join("");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateStep(4)) return;
+
+      const submitBtn = form.querySelector<HTMLButtonElement>("[data-submit]");
+      const labelEl = form.querySelector<HTMLElement>("[data-submit-label]");
+      const loadingEl = form.querySelector<HTMLElement>("[data-submit-loading]");
+      submitBtn?.setAttribute("disabled", "true");
+      labelEl?.classList.add("hidden");
+      loadingEl?.classList.remove("hidden");
+      errorBox?.classList.add("hidden");
+
+      const tier = (new FormData(form).get("tier_select") || "full") as Tier;
+      const stripeUrl = stripeLinks[tier];
+
+      const data = new FormData(form);
+
+      try {
+        if (formspreeEndpoint && !formspreeEndpoint.includes("REPLACE_ME")) {
+          const res = await fetch(formspreeEndpoint, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" },
+          });
+          if (!res.ok) throw new Error(`Form submission failed (${res.status})`);
+        } else {
+          console.warn("Formspree endpoint not configured — skipping POST. Set CONFIG.formspreeEndpoint to enable.");
+          await new Promise((r) => setTimeout(r, 300));
+        }
+
+        sessionStorage.removeItem(storageKey);
+        sessionStorage.setItem("rentcheck-last-tier", tier);
+        sessionStorage.setItem("rentcheck-last-side", "tenant");
+
+        if (stripeUrl && !stripeUrl.includes("REPLACE_ME")) {
+          window.location.href = stripeUrl;
+        } else {
+          // No Stripe link configured — fall through to thank-you with a notice.
+          window.location.href = `/thank-you?pending=1&tier=${tier}&side=tenant`;
+        }
+      } catch (err) {
+        submitBtn?.removeAttribute("disabled");
+        labelEl?.classList.remove("hidden");
+        loadingEl?.classList.add("hidden");
+        if (errorBox) {
+          errorBox.textContent =
+            "We couldn't submit your intake. Please check your connection and try again, or email " +
+            (form.dataset.contactEmail ?? "hello@rentcheck.ca");
+          errorBox.classList.remove("hidden");
+        }
+        console.error(err);
+      }
+    });
+
+    showStep(1);
+    renderSummary();
+  }
+</script>
